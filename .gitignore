@@ -1,0 +1,6 @@
+# DIGIMADI MEDIA — Git Ignore Rules
+/storage/*.sqlite
+/storage/*.json
+.DS_Store
+Thumbs.db
+*.log
