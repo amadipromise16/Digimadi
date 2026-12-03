@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DIGIMADI MEDIA engineers custom websites, mobile apps, digital commerce platforms, and cohesive media systems built for growth.">
+    <meta name="theme-color" content="#070B10">
+    <title>DIGIMADI — Transforming Ideas Into Powerful Digital Experiences</title>
+    <link rel="icon" type="image/png" href="assets/images/digimadi-mark.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css?v=1.2.0">
+</head>
+<body class="dm-body" data-csrf="static-preview">
+
+<!-- Brand Entrance Curtain -->
+<div class="dm-preloader" id="dmPreloader" aria-hidden="true">
+    <div class="dm-preloader-inner">
+        <img src="assets/images/digimadi-mark.png" alt="" class="dm-preloader-mark">
+        <div class="dm-preloader-word">DIGIMADI <span>MEDIA</span></div>
+        <div class="dm-preloader-bar"><span></span></div>
+    </div>
+</div>
+
+<!-- Sticky Navigation Bar -->
+<header class="dm-header" id="dmHeader">
+    <div class="dm-container dm-header-inner">
+        <a href="index.html#top" class="dm-brand" aria-label="DIGIMADI MEDIA Home">
+            <img src="assets/images/digimadi-mark.png" alt="DIGIMADI MEDIA Emblem" class="dm-brand-mark">
+            <span class="dm-brand-text">
+                <strong>DIGIMADI</strong>
+                <small>MEDIA</small>
+            </span>
+        </a>
+
+        <nav class="dm-nav" aria-label="Primary Navigation">
+                                            <div class="dm-nav-item ">
+                    <a href="index.html#top"
+                       class="dm-nav-link is-active">
+                        Home                                            </a>
+
+                                    </div>
+                                            <div class="dm-nav-item has-dropdown">
+                    <a href="services.html"
+                       class="dm-nav-link ">
+                        Services                                                    <svg class="dm-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                                            </a>
+
+                                            <div class="dm-dropdown" role="menu">
+                                                            <a href="services.html#svc-web" class="dm-dropdown-item" role="menuitem">
+                                    <strong>Website Design &amp; Development</strong>
+                                    <span>Business, corporate, portfolio &amp; custom web platforms</span>
+                                </a>
+                                                            <a href="services.html#svc-mobile" class="dm-dropdown-item" role="menuitem">
+                                    <strong>Mobile App Development</strong>
+                                    <span>Android, iOS, booking &amp; shopping mobile apps</span>
+                                </a>
+                                                            <a href="services.html#svc-software" class="dm-dropdown-item" role="menuitem">
+                                    <strong>Custom Software &amp; Automation</strong>
+                                    <span>Management systems, POS &amp; workflow automation</span>
+                                </a>
+                                                            <a href="services.html" class="dm-dropdown-item" role="menuitem">
+                                    <strong>All 9 Digital Services</strong>
+                                    <span>UI/UX, branding, e-commerce, marketing &amp; support</span>
+                                </a>
+                                                    </div>
+                                    </div>
+                                            <div class="dm-nav-item ">
+                    <a href="index.html#portfolio"
+                       class="dm-nav-link ">
+                        Portfolio                                            </a>
+
+                                    </div>
+                                            <div class="dm-nav-item ">
+                    <a href="packages.html"
+                       class="dm-nav-link ">
+                        Packages                                            </a>
+
+                                    </div>
+                                            <div class="dm-nav-item ">
+                    <a href="about.html"
+                       class="dm-nav-link ">
+                        About                                            </a>
+
+                                    </div>
+                                            <div class="dm-nav-item ">
+                    <a href="index.html#contact"
+                       class="dm-nav-link ">
+                        Contact                                            </a>
+
+                                    </div>
+                    </nav>
+
+        <div class="dm-header-actions">
+            <a href="index.html#estimator" class="dm-btn dm-btn-ghost dm-btn-sm dm-hide-sm">Estimate Scope</a>
+            <a href="index.html#contact" class="dm-btn dm-btn-primary dm-btn-sm">
+                <span>Start a Project</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <button type="button" class="dm-menu-toggle" id="dmMenuToggle" aria-label="Open navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Full-Height Mobile Drawer -->
+<aside class="dm-drawer" id="dmDrawer" aria-hidden="true">
+    <div class="dm-drawer-head">
+        <a href="index.html#top" class="dm-brand" data-drawer-close>
+            <img src="assets/images/digimadi-mark.png" alt="DIGIMADI MEDIA" class="dm-brand-mark">
+            <span class="dm-brand-text">
+                <strong>DIGIMADI</strong>
+                <small>MEDIA</small>
+            </span>
+        </a>
+        <button type="button" class="dm-drawer-close" id="dmDrawerClose" aria-label="Close navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="dm-drawer-links">
+                    <a href="index.html#top" class="dm-drawer-link is-active" data-drawer-close>
+                <span>Home</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+                    <a href="services.html" class="dm-drawer-link " data-drawer-close>
+                <span>Services</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+                    <a href="index.html#portfolio" class="dm-drawer-link " data-drawer-close>
+                <span>Portfolio</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+                    <a href="packages.html" class="dm-drawer-link " data-drawer-close>
+                <span>Packages</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+                    <a href="about.html" class="dm-drawer-link " data-drawer-close>
+                <span>About</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+                    <a href="index.html#contact" class="dm-drawer-link " data-drawer-close>
+                <span>Contact</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            </div>
+
+    <div class="dm-drawer-foot">
+        <a href="index.html#estimator" class="dm-btn dm-btn-outline dm-w-full" data-drawer-close>Build Scope Estimate</a>
+        <a href="index.html#contact" class="dm-btn dm-btn-primary dm-w-full" data-drawer-close>Start Your Project</a>
+        <p class="dm-drawer-meta">hello@digimadimedia.com &bull; Digital Innovation &amp; Creative Solutions</p>
+    </div>
+</aside>
+<div class="dm-drawer-backdrop" id="dmDrawerBackdrop"></div>
+
+<main id="top">
+
+    <!-- =======================================================================
+         BAND 1: HERO WITH 3-SECOND LAPTOP OPENING & CYCLING REEL (OBSIDIAN)
+    ======================================================================== -->
+    <section class="dm-hero">
+        <div class="dm-hero-backdrop" aria-hidden="true">
+                            <div class="dm-backdrop-slide is-active"
+                     style="background-image: url('assets/images/hero-laptop-scene.jpg');"></div>
+                            <div class="dm-backdrop-slide "
+                     style="background-image: url('assets/images/hero-devices-scene.jpg');"></div>
+                            <div class="dm-backdrop-slide "
+                     style="background-image: url('assets/images/hero-studio-reel.jpg');"></div>
+                        <div class="dm-hero-scrim"></div>
+            <div class="dm-hero-grid"></div>
+        </div>
+
+        <div class="dm-container dm-hero-grid-layout">
+            <div class="dm-hero-copy">
+                <div class="dm-eyebrow-pill">
+                    <span class="dm-pulse-dot" aria-hidden="true"></span>
+                    <span>DIGIMADI — Your Ideas. Our Technology. Endless Possibilities.</span>
+                </div>
+
+                <h1 class="dm-hero-title">
+                    Transforming Ideas Into                    <span class="dm-gradient-text">Powerful</span>
+                    Digital Experiences.                </h1>
+
+                <p class="dm-hero-subtitle">Welcome to DIGIMADI, your trusted partner in digital innovation, technology, and creative solutions. From professional website design and mobile apps to custom software, branding, and automation, we turn your ideas into reality.</p>
+
+                <div class="dm-hero-cta-row">
+                    <a href="index.html#contact" class="dm-btn dm-btn-primary dm-btn-lg">
+                        <span>Get Started</span>
+                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="services.html" class="dm-btn dm-btn-glass dm-btn-lg">
+                        <span>Explore Our Services</span>
+                    </a>
+                    <button type="button" class="dm-btn dm-btn-ghost dm-btn-lg" id="dmOpenReelBtn">
+                        <span class="dm-play-circle" aria-hidden="true">
+                            <svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 2.2v7.6L9.5 6 3 2.2z"/></svg>
+                        </span>
+                        <span>Watch Studio Reel</span>
+                    </button>
+                </div>
+
+                <div class="dm-hero-trust">
+                    <div class="dm-avatar-stack" aria-hidden="true">
+                        <span>DM</span>
+                        <span>UI</span>
+                        <span>APP</span>
+                        <span>DEV</span>
+                    </div>
+                    <div class="dm-trust-copy">
+                        <div class="dm-trust-stars">
+                            <strong>Your Ideas. Our Technology. Endless Possibilities.</strong>
+                        </div>
+                        <small>Website packages starting from ₦200,000 ($133 USD) — built for startups &amp; enterprises</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Second 3D Animated Laptop Opening + Device Showcase Stage -->
+            <div class="dm-hero-stage" id="dmHeroStage">
+                <div class="dm-stage-glow" aria-hidden="true"></div>
+
+                <div class="dm-laptop-wrap" id="dmLaptopStage">
+                    <div class="dm-laptop-lid">
+                        <div class="dm-laptop-cover">
+                            <img src="assets/images/digimadi-mark.png" alt="" class="dm-lid-crest">
+                            <span>DIGIMADI MEDIA</span>
+                        </div>
+                        <div class="dm-laptop-screen">
+                            <div class="dm-screen-topbar">
+                                <span class="dm-dots"><i></i><i></i><i></i></span>
+                                <span class="dm-url-pill">digimadimedia.com</span>
+                                <span class="dm-live-pill">LIVE REEL</span>
+                            </div>
+
+                            <div class="dm-screen-viewport">
+                                                                    <figure class="dm-reel-frame is-active"
+                                            data-scene-index="0">
+                                        <img src="assets/images/hero-laptop-scene.jpg" alt="Professional Websites &amp; Custom Software">
+                                        <figcaption class="dm-frame-overlay">
+                                            <span class="dm-frame-badge">01 &bull; Web &amp; Software</span>
+                                            <strong>Professional Websites &amp; Custom Software</strong>
+                                            <small>Web • Software • Automation</small>
+                                        </figcaption>
+                                    </figure>
+                                                                    <figure class="dm-reel-frame "
+                                            data-scene-index="1">
+                                        <img src="assets/images/hero-devices-scene.jpg" alt="Android &amp; iOS Mobile Applications">
+                                        <figcaption class="dm-frame-overlay">
+                                            <span class="dm-frame-badge">02 &bull; Mobile Apps</span>
+                                            <strong>Android &amp; iOS Mobile Applications</strong>
+                                            <small>Android • iOS • Booking</small>
+                                        </figcaption>
+                                    </figure>
+                                                                    <figure class="dm-reel-frame "
+                                            data-scene-index="2">
+                                        <img src="assets/images/hero-studio-reel.jpg" alt="UI/UX, Branding &amp; Digital Growth">
+                                        <figcaption class="dm-frame-overlay">
+                                            <span class="dm-frame-badge">03 &bull; Brand &amp; Creative</span>
+                                            <strong>UI/UX, Branding &amp; Digital Growth</strong>
+                                            <small>UI/UX • Branding • SEO</small>
+                                        </figcaption>
+                                    </figure>
+                                                            </div>
+                        </div>
+                    </div>
+                    <div class="dm-laptop-base">
+                        <div class="dm-laptop-notch"></div>
+                    </div>
+                </div>
+
+                <div class="dm-stage-phone" aria-hidden="true">
+                    <div class="dm-phone-notch"></div>
+                    <div class="dm-phone-body">
+                        <img src="assets/images/digimadi-mark.png" alt="" class="dm-phone-logo">
+                        <span class="dm-phone-label">DIGIMADI Studio</span>
+                        <div class="dm-phone-bars">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <strong id="dmStageMetric">Web • Software • Automation</strong>
+                    </div>
+                </div>
+
+                <div class="dm-reel-switcher" role="tablist" aria-label="Hero showcase scenes">
+                                            <button type="button"
+                                class="dm-scene-tab is-active"
+                                data-scene-target="0"
+                                role="tab"
+                                aria-selected="true">
+                            <span class="dm-scene-code">01</span>
+                            <span class="dm-scene-name">Web &amp; Software</span>
+                            <span class="dm-scene-line"><i></i></span>
+                        </button>
+                                            <button type="button"
+                                class="dm-scene-tab "
+                                data-scene-target="1"
+                                role="tab"
+                                aria-selected="false">
+                            <span class="dm-scene-code">02</span>
+                            <span class="dm-scene-name">Mobile Apps</span>
+                            <span class="dm-scene-line"><i></i></span>
+                        </button>
+                                            <button type="button"
+                                class="dm-scene-tab "
+                                data-scene-target="2"
+                                role="tab"
+                                aria-selected="false">
+                            <span class="dm-scene-code">03</span>
+                            <span class="dm-scene-name">Brand &amp; Creative</span>
+                            <span class="dm-scene-line"><i></i></span>
+                        </button>
+                                    </div>
+            </div>
+        </div>
+
+        <div class="dm-marquee" aria-label="Core studio capabilities">
+            <div class="dm-marquee-track">
+                                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Professional Website Design and Development                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Mobile Application Development                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Custom Software Development                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            E-Commerce Website Development                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            UI/UX Design                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Graphic Design and Branding                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Digital Marketing                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Business Automation                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Website Maintenance &amp; Technical Support                        </span>
+                                                                                <span class="dm-marquee-item">
+                            <i></i>
+                            Professional Website Design and Development                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Mobile Application Development                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Custom Software Development                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            E-Commerce Website Development                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            UI/UX Design                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Graphic Design and Branding                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Digital Marketing                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Business Automation                        </span>
+                                            <span class="dm-marquee-item">
+                            <i></i>
+                            Website Maintenance &amp; Technical Support                        </span>
+                                                </div>
+        </div>
+    </section>
+
+    <!-- =======================================================================
+         BAND 2: WE BUILD MORE THAN WEBSITES / WHY DIGIMADI (WHITE)
+    ======================================================================== -->
+    <section class="dm-section dm-section-light dm-reveal" id="overview">
+        <div class="dm-container">
+            <div class="dm-split-intro">
+                <div>
+                    <span class="dm-eyebrow-dark">Why DIGIMADI?</span>
+                    <h2 class="dm-heading-dark">We Build More Than Websites. We Build Digital Futures.</h2>
+                    <p class="dm-intro-lead">At DIGIMADI, we believe that every great idea deserves the opportunity to become something extraordinary. We are a digital technology company dedicated to helping individuals, startups, entrepreneurs, and established businesses build a strong presence in today&#039;s digital world.</p>
+                </div>
+                <div class="dm-intro-aside">
+                    <p>Your business deserves more than an ordinary online presence. It deserves a professional digital experience that attracts customers, builds trust, and creates opportunities. Whether you want to launch a new business, develop a mobile application, automate your business operations, or take your existing brand to the next level, DIGIMADI is here to make it happen.</p>
+                    <a href="about.html" class="dm-link-arrow">
+                        Read About DIGIMADI
+                        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="dm-metric-grid">
+                                    <article class="dm-metric-card accent-teal dm-reveal-child">
+                        <div class="dm-metric-top">
+                            <span class="dm-metric-val">Creativity</span>
+                            <span class="dm-metric-label">Innovation &amp; Modern Tech</span>
+                        </div>
+                        <p class="dm-metric-detail">Our team focuses on creativity, innovation, functionality, and modern technology to deliver solutions that make a real difference.</p>
+                        <div class="dm-metric-thumb">
+                            <img src="assets/images/portfolio-fintech.jpg" alt="Innovation &amp; Modern Tech" loading="lazy">
+                        </div>
+                    </article>
+                                    <article class="dm-metric-card accent-cobalt dm-reveal-child">
+                        <div class="dm-metric-top">
+                            <span class="dm-metric-val">Precision</span>
+                            <span class="dm-metric-label">Attention to Detail</span>
+                        </div>
+                        <p class="dm-metric-detail">Every project receives attention to detail, professional execution, and a steadfast commitment to quality.</p>
+                        <div class="dm-metric-thumb">
+                            <img src="assets/images/portfolio-commerce.jpg" alt="Attention to Detail" loading="lazy">
+                        </div>
+                    </article>
+                                    <article class="dm-metric-card accent-obsidian dm-reveal-child">
+                        <div class="dm-metric-top">
+                            <span class="dm-metric-val">Growth</span>
+                            <span class="dm-metric-label">Designed Around Your Goals</span>
+                        </div>
+                        <p class="dm-metric-detail">We combine creativity and technology to deliver digital solutions built around your business objectives and long-term scale.</p>
+                        <div class="dm-metric-thumb">
+                            <img src="assets/images/portfolio-media.jpg" alt="Designed Around Your Goals" loading="lazy">
+                        </div>
+                    </article>
+                            </div>
+        </div>
+    </section>
+
+    <!-- =======================================================================
+         BAND 3: WHAT WE DO — ALL 9 INTERACTIVE SERVICES (CHARCOAL)
+    ======================================================================== -->
+    <section class="dm-section dm-section-dark dm-reveal" id="capabilities">
+        <div class="dm-container">
+            <div class="dm-section-head-split">
+                <div>
+                    <span class="dm-eyebrow-light">What We Do</span>
+                    <h2 class="dm-heading-light">Everything You Need to Build, Grow and Succeed Digitally.</h2>
+                    <p class="dm-sub-light">At DIGIMADI, we provide a wide range of technology and creative services designed to help businesses establish their online presence, improve operations, connect with customers, and grow in the digital world.</p>
+                </div>
+                <a href="services.html" class="dm-btn dm-btn-glass">View All 9 Services</a>
+            </div>
+
+            <div class="dm-cap-layout">
+                <div class="dm-cap-list dm-cap-list-scroll" role="tablist" aria-label="DIGIMADI Services">
+                                            <button type="button"
+                                class="dm-cap-item is-active"
+                                data-cap-index="0"
+                                role="tab"
+                                aria-selected="true">
+                            <span class="dm-cap-num">01</span>
+                            <span class="dm-cap-meta">
+                                <strong>Website Design and Development</strong>
+                                <small>Professional, responsive &amp; modern websites</small>
+                            </span>
+                            <svg class="dm-cap-arrow" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3l6 5-6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                                            <button type="button"
+                                class="dm-cap-item "
+                                data-cap-index="1"
+                                role="tab"
+                                aria-selected="false">
+                            <span class="dm-cap-num">02</span>
+                            <span class="dm-cap-meta">
+                                <strong>Mobile Application Development</strong>
+                                <small>Android, iOS &amp; custom business apps</small>
+                            </span>
+                            <svg class="dm-cap-arrow" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3l6 5-6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                                            <button type="button"
+                                class="dm-cap-item "
+                                data-cap-index="2"
+                                role="tab"
+                                aria-selected="false">
+                            <span class="dm-cap-num">03</span>
+                            <span class="dm-cap-meta">
+                                <strong>Custom Software Development</strong>
+                                <small>Management systems &amp; custom business software</small>
+                            </span>
+                            <svg class="dm-cap-arrow" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3l6 5-6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                                            <button type="button"
+                                class="dm-cap-item "
+                                data-cap-index="3"
+                                role="tab"
+                                aria-selected="false">
+                            <span class="dm-cap-num">04</span>
+                            <span class="dm-cap-meta">
+                                <strong>E-commerce Solutions</strong>
+                                <small>Online stores, checkout &amp; payment integration</small>
+                            </span>
+                            <svg class="dm-cap-arrow" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3l6 5-6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                                            <button type="button"
+                                class="dm-cap-item "
+                                data-cap-index="4"
+                                role="tab"
+                                aria-selected="false">
+                            <span class="dm-cap-num">05</span>
+                            <span class="dm-cap-meta">
+                                <strong>UI/UX Design</strong>
+                                <small>Modern, accessible &amp; user-friendly interfaces</small>
+                            </span>
+                            <svg class="dm-cap-arrow" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3l6 5-6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                                            <button type="button"
+                                class="dm-cap-item "
+                                data-cap-index="5"
+                                role="tab"
+                                aria-selected="false">
+                            <span class="dm-cap-num">06</span>
+                            <span class="dm-cap-meta">
+                                <strong>Graphic Design and Branding</strong>
+                                <small>Logos, brand identity &amp; promotional graphics</small>
+                            </span>
+                            <svg class="dm-cap-arrow" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3l6 5-6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                                            <button type="button"
+                                class="dm-cap-item "
+                                data-cap-index="6"
+                                role="tab"
+                                aria-selected="false">
+                            <span class="dm-cap-num">07</span>
+                            <span class="dm-cap-meta">
+                                <strong>Digital Marketing</strong>
+                                <small>Online visibility, SEO &amp; brand promotion</small>
+                            </span>
+                            <svg class="dm-cap-arrow" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3l6 5-6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                                            <button type="button"
+                                class="dm-cap-item "
+                                data-cap-index="7"
+                                role="tab"
+                                aria-selected="false">
+                            <span class="dm-cap-num">08</span>
+                            <span class="dm-cap-meta">
+                                <strong>Website Maintenance and Technical Support</strong>
+                                <small>Updates, troubleshooting &amp; speed optimization</small>
+                            </span>
+                            <svg class="dm-cap-arrow" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3l6 5-6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                                            <button type="button"
+                                class="dm-cap-item "
+                                data-cap-index="8"
+                                role="tab"
+                                aria-selected="false">
+                            <span class="dm-cap-num">09</span>
+                            <span class="dm-cap-meta">
+                                <strong>Business Automation and Digital Solutions</strong>
+                                <small>Automated workflows &amp; operational efficiency</small>
+                            </span>
+                            <svg class="dm-cap-arrow" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3l6 5-6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                                    </div>
+
+                <div class="dm-cap-stage">
+                                        <div class="dm-cap-visual">
+                        <img id="dmCapImg" src="assets/images/hero-laptop-scene.jpg" alt="Website Design and Development">
+                        <span class="dm-cap-badge" id="dmCapNum">01 / SERVICE</span>
+                    </div>
+                    <div class="dm-cap-content">
+                        <h3 id="dmCapTitle">Website Design and Development</h3>
+                        <p id="dmCapDesc">We design and develop professional, responsive, and modern websites that help businesses establish a strong online presence. Whether you need a simple business website or a complex platform, we create websites that represent your brand and provide an excellent user experience.</p>
+                        <div class="dm-cap-chips" id="dmCapChips">
+                                                            <span>Business websites</span>
+                                                            <span>Corporate websites</span>
+                                                            <span>Personal portfolio websites</span>
+                                                            <span>Educational websites</span>
+                                                            <span>Hospital and healthcare websites</span>
+                                                            <span>E-commerce websites</span>
+                                                            <span>Real estate websites</span>
+                                                            <span>Restaurant websites</span>
+                                                            <span>Landing pages</span>
+                                                            <span>Custom web applications</span>
+                                                    </div>
+                        <div class="dm-cap-actions">
+                            <a href="#contact" class="dm-btn dm-btn-primary">Get Started</a>
+                            <a href="services.html" class="dm-btn dm-btn-ghost">Full Service Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dm-expand-strip" aria-label="Interactive discipline showcase">
+                                    <div class="dm-expand-panel is-expanded"
+                         data-expand-panel
+                         style="background-image: url('assets/images/hero-laptop-scene.jpg');">
+                        <div class="dm-expand-overlay"></div>
+                        <div class="dm-expand-label">
+                            <span>01</span>
+                            <strong>Website Design and Development</strong>
+                        </div>
+                    </div>
+                                    <div class="dm-expand-panel "
+                         data-expand-panel
+                         style="background-image: url('assets/images/hero-devices-scene.jpg');">
+                        <div class="dm-expand-overlay"></div>
+                        <div class="dm-expand-label">
+                            <span>02</span>
+                            <strong>Mobile Application Development</strong>
+                        </div>
+                    </div>
+                                    <div class="dm-expand-panel "
+                         data-expand-panel
+                         style="background-image: url('assets/images/portfolio-fintech.jpg');">
+                        <div class="dm-expand-overlay"></div>
+                        <div class="dm-expand-label">
+                            <span>03</span>
+                            <strong>Custom Software Development</strong>
+                        </div>
+                    </div>
+                                    <div class="dm-expand-panel "
+                         data-expand-panel
+                         style="background-image: url('assets/images/portfolio-commerce.jpg');">
+                        <div class="dm-expand-overlay"></div>
+                        <div class="dm-expand-label">
+                            <span>04</span>
+                            <strong>E-commerce Solutions</strong>
+                        </div>
+                    </div>
+                                    <div class="dm-expand-panel "
+                         data-expand-panel
+                         style="background-image: url('assets/images/hero-studio-reel.jpg');">
+                        <div class="dm-expand-overlay"></div>
+                        <div class="dm-expand-label">
+                            <span>05</span>
+                            <strong>UI/UX Design</strong>
+                        </div>
+                    </div>
+                            </div>
+        </div>
+    </section>
+
+    <!-- =======================================================================
+         BAND 4: SHOWCASE & SOLUTIONS GALLERY (CRISP ALABASTER)
+    ======================================================================== -->
+    <section class="dm-section dm-section-alabaster dm-reveal" id="portfolio">
+        <div class="dm-container">
+            <div class="dm-portfolio-head">
+                <div>
+                    <span class="dm-eyebrow-dark">Showcase &amp; Capabilities</span>
+                    <h2 class="dm-heading-dark">Digital Solutions Built for Authority and Growth.</h2>
+                    <p class="dm-sub-dark">Explore the types of responsive web platforms, custom management software, online stores, and mobile experiences DIGIMADI builds.</p>
+                </div>
+
+                <div class="dm-filter-bar" role="group" aria-label="Filter solutions by category">
+                                            <button type="button"
+                                class="dm-filter-btn is-active"
+                                data-filter="All">
+                            All                        </button>
+                                            <button type="button"
+                                class="dm-filter-btn "
+                                data-filter="Web &amp; Software">
+                            Web &amp; Software                        </button>
+                                            <button type="button"
+                                class="dm-filter-btn "
+                                data-filter="E-Commerce">
+                            E-Commerce                        </button>
+                                            <button type="button"
+                                class="dm-filter-btn "
+                                data-filter="Mobile &amp; Media">
+                            Mobile &amp; Media                        </button>
+                                    </div>
+            </div>
+
+            <div class="dm-portfolio-grid" id="dmPortfolioGrid">
+                                    <article class="dm-project-card dm-reveal-child"
+                             data-category="Web &amp; Software">
+                        <div class="dm-project-media">
+                            <img src="assets/images/portfolio-fintech.jpg" alt="Custom Management &amp; Operations Suite" loading="lazy">
+                            <span class="dm-project-year">2026</span>
+                        </div>
+                        <div class="dm-project-body">
+                            <div class="dm-project-meta">
+                                <span class="dm-pill-tag">Web &amp; Software</span>
+                                <span class="dm-project-client">Business &amp; Admin Systems</span>
+                            </div>
+                            <h3>Custom Management &amp; Operations Suite</h3>
+                            <p>Tailored administrative dashboards, inventory/POS workflows, school and hospital management portals, and customer tracking software.</p>
+
+                            <div class="dm-project-foot">
+                                <div class="dm-project-impact">
+                                    <strong>Streamlined Operations &amp; Reporting</strong>
+                                </div>
+                                <button type="button"
+                                        class="dm-btn dm-btn-outline-dark dm-btn-sm dm-inspect-case"
+                                        data-case='{&quot;id&quot;:&quot;enterprise-dashboard&quot;,&quot;category&quot;:&quot;Web &amp; Software&quot;,&quot;year&quot;:&quot;2026&quot;,&quot;client&quot;:&quot;Business &amp; Admin Systems&quot;,&quot;title&quot;:&quot;Custom Management &amp; Operations Suite&quot;,&quot;summary&quot;:&quot;Tailored administrative dashboards, inventory/POS workflows, school and hospital management portals, and customer tracking software.&quot;,&quot;impact&quot;:&quot;Streamlined Operations &amp; Reporting&quot;,&quot;stack&quot;:[&quot;PHP 8 Backend&quot;,&quot;Custom Dashboards&quot;,&quot;Database Systems&quot;],&quot;image&quot;:&quot;assets/images/portfolio-fintech.jpg&quot;}'>
+                                    Inspect Solution
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                                    <article class="dm-project-card dm-reveal-child"
+                             data-category="E-Commerce">
+                        <div class="dm-project-media">
+                            <img src="assets/images/portfolio-commerce.jpg" alt="Modern E-Commerce Storefront" loading="lazy">
+                            <span class="dm-project-year">2026</span>
+                        </div>
+                        <div class="dm-project-body">
+                            <div class="dm-project-meta">
+                                <span class="dm-pill-tag">E-Commerce</span>
+                                <span class="dm-project-client">Online Retail &amp; Brands</span>
+                            </div>
+                            <h3>Modern E-Commerce Storefront</h3>
+                            <p>Complete online store featuring product catalogues, shopping carts, responsive checkout systems, payment integration, and order management.</p>
+
+                            <div class="dm-project-foot">
+                                <div class="dm-project-impact">
+                                    <strong>Built for Seamless Online Sales</strong>
+                                </div>
+                                <button type="button"
+                                        class="dm-btn dm-btn-outline-dark dm-btn-sm dm-inspect-case"
+                                        data-case='{&quot;id&quot;:&quot;commerce-storefront&quot;,&quot;category&quot;:&quot;E-Commerce&quot;,&quot;year&quot;:&quot;2026&quot;,&quot;client&quot;:&quot;Online Retail &amp; Brands&quot;,&quot;title&quot;:&quot;Modern E-Commerce Storefront&quot;,&quot;summary&quot;:&quot;Complete online store featuring product catalogues, shopping carts, responsive checkout systems, payment integration, and order management.&quot;,&quot;impact&quot;:&quot;Built for Seamless Online Sales&quot;,&quot;stack&quot;:[&quot;Product Catalogue&quot;,&quot;Checkout &amp; Payments&quot;,&quot;Mobile Store UI&quot;],&quot;image&quot;:&quot;assets/images/portfolio-commerce.jpg&quot;}'>
+                                    Inspect Solution
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                                    <article class="dm-project-card dm-reveal-child"
+                             data-category="Mobile &amp; Media">
+                        <div class="dm-project-media">
+                            <img src="assets/images/portfolio-media.jpg" alt="Web &amp; Mobile Booking Experience" loading="lazy">
+                            <span class="dm-project-year">2026</span>
+                        </div>
+                        <div class="dm-project-body">
+                            <div class="dm-project-meta">
+                                <span class="dm-pill-tag">Mobile &amp; Media</span>
+                                <span class="dm-project-client">Hospitality, Healthcare &amp; Booking</span>
+                            </div>
+                            <h3>Web &amp; Mobile Booking Experience</h3>
+                            <p>Multi-device web and mobile platform uniting responsive booking workflows, brand storytelling, and user-friendly mobile navigation.</p>
+
+                            <div class="dm-project-foot">
+                                <div class="dm-project-impact">
+                                    <strong>Cross-Device Customer Engagement</strong>
+                                </div>
+                                <button type="button"
+                                        class="dm-btn dm-btn-outline-dark dm-btn-sm dm-inspect-case"
+                                        data-case='{&quot;id&quot;:&quot;booking-portal&quot;,&quot;category&quot;:&quot;Mobile &amp; Media&quot;,&quot;year&quot;:&quot;2026&quot;,&quot;client&quot;:&quot;Hospitality, Healthcare &amp; Booking&quot;,&quot;title&quot;:&quot;Web &amp; Mobile Booking Experience&quot;,&quot;summary&quot;:&quot;Multi-device web and mobile platform uniting responsive booking workflows, brand storytelling, and user-friendly mobile navigation.&quot;,&quot;impact&quot;:&quot;Cross-Device Customer Engagement&quot;,&quot;stack&quot;:[&quot;Responsive Web&quot;,&quot;iOS &amp; Android UI&quot;,&quot;Booking Workflows&quot;],&quot;image&quot;:&quot;assets/images/portfolio-media.jpg&quot;}'>
+                                    Inspect Solution
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                            </div>
+        </div>
+    </section>
+
+    <!-- =======================================================================
+         BAND 5: INTERACTIVE DEVICE LAB & PARTICLE MESH CTA (OBSIDIAN)
+    ======================================================================== -->
+    <section class="dm-section dm-section-dark dm-lab-section dm-reveal" id="device-lab">
+        <div class="dm-container">
+            <div class="dm-section-head dm-center">
+                <span class="dm-eyebrow-light">Cross-Device Engineering</span>
+                <h2 class="dm-heading-light">Modern technology built for desktop, tablet, and mobile.</h2>
+                <p class="dm-sub-light">Switch environments below to preview how DIGIMADI combines functionality, modern UI/UX design, and clean backend engineering.</p>
+            </div>
+
+            <div class="dm-lab-tabs" role="tablist" aria-label="Device lab showcase modes">
+                                    <button type="button"
+                            class="dm-lab-tab is-active"
+                            data-lab-index="0">
+                        Custom Software &amp; Dashboards                    </button>
+                                    <button type="button"
+                            class="dm-lab-tab "
+                            data-lab-index="1">
+                        E-Commerce &amp; Online Stores                    </button>
+                                    <button type="button"
+                            class="dm-lab-tab "
+                            data-lab-index="2">
+                        Mobile &amp; Booking Platforms                    </button>
+                            </div>
+
+                        <div class="dm-lab-card">
+                <div class="dm-lab-visual">
+                    <img id="dmLabImg" src="assets/images/portfolio-fintech.jpg" alt="Business Systems Built Around Your Workflow">
+                </div>
+                <div class="dm-lab-copy">
+                    <span class="dm-eyebrow-teal">DIGIMADI Engineering</span>
+                    <h3 id="dmLabTitle">Business Systems Built Around Your Workflow</h3>
+                    <p id="dmLabDesc">From school, hospital, and inventory systems to POS and customer portals, we build software that saves time and improves productivity.</p>
+                    <ul class="dm-check-list" id="dmLabBullets">
+                                                    <li>Administrative dashboards with clean PHP &amp; database backends</li>
+                                                    <li>Automated workflows that eliminate repetitive manual tasks</li>
+                                                    <li>Responsive layouts built for office desktops and mobile managers</li>
+                                            </ul>
+                    <a href="#contact" class="dm-btn dm-btn-primary">Discuss Your Idea</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="dm-particle-band">
+            <canvas id="dmParticleCanvas" aria-hidden="true"></canvas>
+            <div class="dm-container dm-particle-content">
+                <span class="dm-eyebrow-light">Ready to Build Something Amazing?</span>
+                <h2>Your next big idea could be the beginning of something extraordinary.</h2>
+                <p>Let&#039;s work together to create something powerful, modern, and meaningful. DIGIMADI — Your Ideas. Our Technology. Endless Possibilities.</p>
+                <div class="dm-particle-actions">
+                    <a href="#contact" class="dm-btn dm-btn-primary dm-btn-lg">Get Started</a>
+                    <a href="packages.html" class="dm-btn dm-btn-glass dm-btn-lg">View Our Packages</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =======================================================================
+         BAND 6: DIGIMADI PRICING & PACKAGES + LIVE ESTIMATOR (CRISP WHITE)
+    ======================================================================== -->
+    <section class="dm-section dm-section-light dm-reveal" id="packages">
+        <div class="dm-container">
+            <div class="dm-section-head dm-center">
+                <span class="dm-eyebrow-dark">DIGIMADI Pricing &amp; Packages</span>
+                <h2 class="dm-heading-dark">Flexible Pricing Built Around Quality and Value.</h2>
+                <p class="dm-sub-dark">At DIGIMADI, we offer premium digital solutions designed to meet the needs of businesses, entrepreneurs, startups, and organizations. Our website development packages start from ₦200,000, with international pricing available in US dollars.</p>
+            </div>
+
+            <div class="dm-pricing-top-controls">
+    <div class="dm-pricing-flex-note">
+        <strong>Flexible Pricing:</strong>
+        <span>Our website development packages start from ₦200,000, with international pricing available in US dollars.</span>
+    </div>
+    <div class="dm-currency-switch" role="group" aria-label="Toggle package display currency">
+        <button type="button" class="dm-pkg-curr-btn is-active" data-pkg-curr="NGN">NGN ₦</button>
+        <button type="button" class="dm-pkg-curr-btn" data-pkg-curr="USD">USD $</button>
+    </div>
+</div>
+
+<!-- 5 Website Development Packages -->
+<div class="dm-pricing-grid-5">
+            <article class="dm-price-card  dm-reveal-child">
+            <div class="dm-price-head">
+                <div class="dm-price-top-row">
+                    <span class="dm-price-num">01</span>
+                    <span class="dm-price-tag">Starter package</span>
+                </div>
+                <h3>Basic Website</h3>
+                <div class="dm-price-figure"
+                     data-ngn="₦200,000"
+                     data-usd="$133 USD">
+                    <strong class="dm-price-main">₦200,000</strong>
+                    <span class="dm-price-alt">$133 USD</span>
+                </div>
+                <p>Best for startups, individuals, and small businesses.</p>
+            </div>
+
+            <ul class="dm-price-features">
+                                    <li>1–4 pages</li>
+                                    <li>Modern website design</li>
+                                    <li>Mobile-responsive layout</li>
+                                    <li>About and services sections</li>
+                                    <li>Contact form</li>
+                                    <li>WhatsApp integration</li>
+                                    <li>Social media links</li>
+                                    <li>Basic SEO setup</li>
+                                    <li>14 days of support</li>
+                            </ul>
+
+            <a href="index.html#contact"
+               class="dm-btn dm-btn-outline-dark dm-w-full dm-select-tier"
+               data-tier="01. Basic Website">
+                Choose Basic Website            </a>
+        </article>
+            <article class="dm-price-card is-featured dm-reveal-child">
+            <div class="dm-price-head">
+                <div class="dm-price-top-row">
+                    <span class="dm-price-num">02</span>
+                    <span class="dm-price-tag">Most popular</span>
+                </div>
+                <h3>Business Website</h3>
+                <div class="dm-price-figure"
+                     data-ngn="₦300,000"
+                     data-usd="$200 USD">
+                    <strong class="dm-price-main">₦300,000</strong>
+                    <span class="dm-price-alt">$200 USD</span>
+                </div>
+                <p>Best for growing businesses and professional brands.</p>
+            </div>
+
+            <ul class="dm-price-features">
+                                    <li>5–7 pages</li>
+                                    <li>Custom website design</li>
+                                    <li>Responsive layouts</li>
+                                    <li>Services and portfolio sections</li>
+                                    <li>Testimonials section</li>
+                                    <li>Contact form</li>
+                                    <li>WhatsApp integration</li>
+                                    <li>Google Maps integration</li>
+                                    <li>Basic SEO optimization</li>
+                                    <li>30 days of support</li>
+                            </ul>
+
+            <a href="index.html#contact"
+               class="dm-btn dm-btn-primary dm-w-full dm-select-tier"
+               data-tier="02. Business Website">
+                Choose Business Website            </a>
+        </article>
+            <article class="dm-price-card  dm-reveal-child">
+            <div class="dm-price-head">
+                <div class="dm-price-top-row">
+                    <span class="dm-price-num">03</span>
+                    <span class="dm-price-tag">Premium choice</span>
+                </div>
+                <h3>Professional Website</h3>
+                <div class="dm-price-figure"
+                     data-ngn="₦450,000"
+                     data-usd="$300 USD">
+                    <strong class="dm-price-main">₦450,000</strong>
+                    <span class="dm-price-alt">$300 USD</span>
+                </div>
+                <p>Best for established companies and organizations.</p>
+            </div>
+
+            <ul class="dm-price-features">
+                                    <li>8–12 pages</li>
+                                    <li>Premium custom design</li>
+                                    <li>Advanced animations</li>
+                                    <li>Portfolio and project gallery</li>
+                                    <li>Blog and news section</li>
+                                    <li>Advanced contact forms</li>
+                                    <li>SEO optimization</li>
+                                    <li>Analytics integration</li>
+                                    <li>Speed optimization</li>
+                                    <li>45 days of support</li>
+                            </ul>
+
+            <a href="index.html#contact"
+               class="dm-btn dm-btn-outline-dark dm-w-full dm-select-tier"
+               data-tier="03. Professional Website">
+                Choose Professional Website            </a>
+        </article>
+            <article class="dm-price-card  dm-reveal-child">
+            <div class="dm-price-head">
+                <div class="dm-price-top-row">
+                    <span class="dm-price-num">04</span>
+                    <span class="dm-price-tag">Advanced solution</span>
+                </div>
+                <h3>Premium Enterprise Website</h3>
+                <div class="dm-price-figure"
+                     data-ngn="₦750,000"
+                     data-usd="$500 USD">
+                    <strong class="dm-price-main">₦750,000</strong>
+                    <span class="dm-price-alt">$500 USD</span>
+                </div>
+                <p>Best for large companies and institutions.</p>
+            </div>
+
+            <ul class="dm-price-features">
+                                    <li>13–20 pages</li>
+                                    <li>Fully customized design</li>
+                                    <li>Advanced functionality</li>
+                                    <li>Admin dashboard where required</li>
+                                    <li>Database integration</li>
+                                    <li>User accounts where required</li>
+                                    <li>API integrations</li>
+                                    <li>Advanced SEO setup</li>
+                                    <li>Security configuration</li>
+                                    <li>60 days of support</li>
+                            </ul>
+
+            <a href="index.html#contact"
+               class="dm-btn dm-btn-outline-dark dm-w-full dm-select-tier"
+               data-tier="04. Premium Enterprise Website">
+                Choose Premium Enterprise Website            </a>
+        </article>
+            <article class="dm-price-card  dm-reveal-child">
+            <div class="dm-price-head">
+                <div class="dm-price-top-row">
+                    <span class="dm-price-num">05</span>
+                    <span class="dm-price-tag">Custom development</span>
+                </div>
+                <h3>Enterprise Custom Solution</h3>
+                <div class="dm-price-figure"
+                     data-ngn="₦1,200,000+"
+                     data-usd="$800+ USD">
+                    <strong class="dm-price-main">₦1,200,000+</strong>
+                    <span class="dm-price-alt">$800+ USD</span>
+                </div>
+                <p>For organizations requiring advanced digital platforms.</p>
+            </div>
+
+            <ul class="dm-price-features">
+                                    <li>20+ pages or custom application scope</li>
+                                    <li>Custom software functionality</li>
+                                    <li>Advanced database systems</li>
+                                    <li>Management dashboards</li>
+                                    <li>API and third-party integrations</li>
+                                    <li>Custom automation</li>
+                                    <li>Advanced testing</li>
+                                    <li>Deployment assistance</li>
+                                    <li>Dedicated support agreement</li>
+                            </ul>
+
+            <a href="index.html#contact"
+               class="dm-btn dm-btn-outline-dark dm-w-full dm-select-tier"
+               data-tier="05. Enterprise Custom Solution">
+                Choose Enterprise Custom Solution            </a>
+        </article>
+    </div>
+
+<!-- Two Structured Add-On & Development Pricing Tables -->
+<div class="dm-tables-grid">
+    <div class="dm-table-card">
+        <div class="dm-table-head">
+            <span class="dm-eyebrow-dark">Add-Ons &amp; Upgrades</span>
+            <h3>Additional Website Services</h3>
+        </div>
+        <table class="dm-price-table">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Naira</th>
+                    <th>USD</th>
+                </tr>
+            </thead>
+            <tbody>
+                                    <tr>
+                        <td>Extra website page</td>
+                        <td><strong>₦20,000</strong></td>
+                        <td>$13</td>
+                    </tr>
+                                    <tr>
+                        <td>Website redesign</td>
+                        <td><strong>₦100,000+</strong></td>
+                        <td>$67+</td>
+                    </tr>
+                                    <tr>
+                        <td>Logo design</td>
+                        <td><strong>₦35,000</strong></td>
+                        <td>$23</td>
+                    </tr>
+                                    <tr>
+                        <td>SEO services</td>
+                        <td><strong>₦60,000+</strong></td>
+                        <td>$40+</td>
+                    </tr>
+                                    <tr>
+                        <td>Website maintenance</td>
+                        <td><strong>₦30,000/mo</strong></td>
+                        <td>$20/mo</td>
+                    </tr>
+                                    <tr>
+                        <td>Website content writing</td>
+                        <td><strong>₦40,000+</strong></td>
+                        <td>$27+</td>
+                    </tr>
+                                    <tr>
+                        <td>Speed optimization</td>
+                        <td><strong>₦40,000</strong></td>
+                        <td>$27</td>
+                    </tr>
+                            </tbody>
+        </table>
+    </div>
+
+    <div class="dm-table-card">
+        <div class="dm-table-head">
+            <span class="dm-eyebrow-dark">Mobile Apps &amp; Business Systems</span>
+            <h3>Other Digital Development Packages</h3>
+        </div>
+        <table class="dm-price-table">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Starting Price (NGN)</th>
+                    <th>USD</th>
+                </tr>
+            </thead>
+            <tbody>
+                                    <tr>
+                        <td>Android application</td>
+                        <td><strong>₦500,000</strong></td>
+                        <td>$333</td>
+                    </tr>
+                                    <tr>
+                        <td>Professional mobile app</td>
+                        <td><strong>₦900,000</strong></td>
+                        <td>$600</td>
+                    </tr>
+                                    <tr>
+                        <td>Advanced mobile app</td>
+                        <td><strong>₦1,500,000+</strong></td>
+                        <td>$1,000+</td>
+                    </tr>
+                                    <tr>
+                        <td>School management system</td>
+                        <td><strong>₦700,000+</strong></td>
+                        <td>$467+</td>
+                    </tr>
+                                    <tr>
+                        <td>Hospital management system</td>
+                        <td><strong>₦900,000+</strong></td>
+                        <td>$600+</td>
+                    </tr>
+                                    <tr>
+                        <td>Inventory management</td>
+                        <td><strong>₦450,000+</strong></td>
+                        <td>$300+</td>
+                    </tr>
+                                    <tr>
+                        <td>Custom business software</td>
+                        <td><strong>₦1,200,000+</strong></td>
+                        <td>$800+</td>
+                    </tr>
+                            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Payment Terms & Custom Package Callout -->
+<div class="dm-terms-custom-grid">
+    <div class="dm-terms-card">
+        <span class="dm-eyebrow-teal">Transparent Terms</span>
+        <h3>Payment Terms</h3>
+        <ul class="dm-terms-list">
+                            <li>60% deposit before project development begins.</li>
+                            <li>40% balance before final delivery.</li>
+                            <li>Custom projects are quoted according to requirements.</li>
+                            <li>Domain registration and hosting renewals are charged separately unless included in the package.</li>
+                            <li>Additional features may attract additional charges.</li>
+                    </ul>
+    </div>
+
+    <div class="dm-custom-card">
+        <span class="dm-eyebrow-light">Tailored Solutions</span>
+        <h3>Need Something Custom?</h3>
+        <p>If our standard packages do not match your requirements, we can create a customized package specifically for your project.</p>
+        <p class="dm-custom-tagline">Let&#039;s build something extraordinary with DIGIMADI.</p>
+        <a href="index.html#contact" class="dm-btn dm-btn-primary">Request Custom Quote</a>
+    </div>
+</div>
+
+            <!-- Interactive Scope & Cost Estimator -->
+            <div class="dm-estimator-box" id="estimator">
+                <div class="dm-estimator-head">
+                    <div>
+                        <span class="dm-eyebrow-teal">Live PHP Price Calculator</span>
+                        <h3>Estimate Your DIGIMADI Project</h3>
+                        <p>Select a base package and any additional website services to calculate your estimated total and 60% initial deposit.</p>
+                    </div>
+                    <div class="dm-currency-switch" role="group" aria-label="Estimate Currency">
+                        <button type="button" class="dm-curr-btn is-active" data-currency="NGN">NGN ₦</button>
+                        <button type="button" class="dm-curr-btn" data-currency="USD">USD $</button>
+                    </div>
+                </div>
+
+                <form class="dm-estimator-grid" id="dmEstimatorForm">
+                    <div class="dm-est-controls">
+                        <div class="dm-est-field">
+                            <label>1. Base Package or Solution</label>
+                            <div class="dm-chip-group" data-est-group="project_type">
+                                <button type="button" class="dm-chip" data-value="basic-website">01. Basic (₦200k)</button>
+                                <button type="button" class="dm-chip is-active" data-value="business-website">02. Business (₦300k)</button>
+                                <button type="button" class="dm-chip" data-value="professional-website">03. Professional (₦450k)</button>
+                                <button type="button" class="dm-chip" data-value="enterprise-website">04. Premium Ent. (₦750k)</button>
+                                <button type="button" class="dm-chip" data-value="custom-solution">05. Custom (₦1.2M+)</button>
+                                <button type="button" class="dm-chip" data-value="android-app">Android App (₦500k)</button>
+                                <button type="button" class="dm-chip" data-value="mobile-app-pro">Pro Mobile App (₦900k)</button>
+                                <button type="button" class="dm-chip" data-value="custom-software">Software System (₦700k+)</button>
+                            </div>
+                        </div>
+
+                        <div class="dm-est-field">
+                            <label>2. Additional Website Services (Optional)</label>
+                            <div class="dm-addon-grid">
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="extra_page"><span>Extra Page (+₦20,000 / $13)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="logo_design"><span>Logo Design (+₦35,000 / $23)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="speed_opt"><span>Speed Opt. (+₦40,000 / $27)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="content_copy"><span>Content Writing (+₦40,000+ / $27+)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="seo_services"><span>SEO Services (+₦60,000+ / $40+)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="redesign"><span>Website Redesign (+₦100,000+ / $67+)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="maintenance"><span>Maintenance 1st Mo (+₦30,000 / $20)</span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dm-est-summary">
+                        <span class="dm-est-kicker">Estimated Package Total</span>
+                        <div class="dm-est-price" id="dmEstPrice">₦300,000</div>
+                        <div class="dm-est-secondary" id="dmEstSecondary">$200 USD</div>
+                        <div class="dm-est-meta">
+                            <div>
+                                <small>Selected Solution</small>
+                                <strong id="dmEstLabel">02. Business Website (5–7 Pages)</strong>
+                            </div>
+                            <div>
+                                <small>Included Support</small>
+                                <strong id="dmEstTimeline">30 days support</strong>
+                            </div>
+                        </div>
+                        <div class="dm-est-deposit" id="dmEstDeposit">60% deposit: ₦180,000</div>
+                        <button type="button" class="dm-btn dm-btn-primary dm-w-full" id="dmSaveEstimateBtn">
+                            Attach Estimate to Brief
+                        </button>
+                        <p class="dm-est-feedback" id="dmEstFeedback" aria-live="polite"></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =======================================================================
+         BAND 7: PERSPECTIVES, FAQ, STUDIO CTA & PHP INQUIRY BRIEF (OBSIDIAN)
+    ======================================================================== -->
+    <section class="dm-section dm-section-dark dm-reveal" id="perspectives">
+        <div class="dm-container">
+            <div class="dm-testimonial-block">
+                <div class="dm-test-head">
+                    <div>
+                        <span class="dm-eyebrow-light">Our Commitment</span>
+                        <h2 class="dm-heading-light">Built with creativity, integrity, and lasting impact.</h2>
+                    </div>
+                    <div class="dm-test-controls">
+                        <span class="dm-test-counter" id="dmTestCounter">01 / 03</span>
+                        <button type="button" class="dm-circle-btn" id="dmTestPrev" aria-label="Previous perspective">&larr;</button>
+                        <button type="button" class="dm-circle-btn" id="dmTestNext" aria-label="Next perspective">&rarr;</button>
+                    </div>
+                </div>
+
+                <div class="dm-test-stage" id="dmTestStage">
+                                            <blockquote class="dm-test-slide is-active">
+                            <span class="dm-quote-mark" aria-hidden="true">&ldquo;</span>
+                            <p>DIGIMADI combines creativity and technology with remarkable attention to detail—our digital presence now earns trust from the very first visit.</p>
+                            <footer>
+                                <strong>Client Partner</strong>
+                                <span>Growing Brand &bull; <em>Business Website Package</em></span>
+                            </footer>
+                        </blockquote>
+                                            <blockquote class="dm-test-slide ">
+                            <span class="dm-quote-mark" aria-hidden="true">&ldquo;</span>
+                            <p>Instead of a one-size-fits-all template, they took time to understand our goals and built a clean system around how our team actually operates.</p>
+                            <footer>
+                                <strong>Operations Lead</strong>
+                                <span>Enterprise Organization &bull; <em>Custom Software &amp; Automation</em></span>
+                            </footer>
+                        </blockquote>
+                                            <blockquote class="dm-test-slide ">
+                            <span class="dm-quote-mark" aria-hidden="true">&ldquo;</span>
+                            <p>From UI/UX design to launch and ongoing support, DIGIMADI made turning our idea into a live digital product straightforward.</p>
+                            <footer>
+                                <strong>Founder</strong>
+                                <span>Startup Venture &bull; <em>Web &amp; Mobile Application</em></span>
+                            </footer>
+                        </blockquote>
+                                    </div>
+            </div>
+
+            <div class="dm-faq-block" id="faq">
+                <div class="dm-faq-intro">
+                    <span class="dm-eyebrow-light">Common Questions</span>
+                    <h3>How we work with you.</h3>
+                    <p>We take time to understand what you need before crafting digital solutions tailored to your goals.</p>
+                </div>
+                <div class="dm-faq-list">
+                                            <div class="dm-faq-item is-open">
+                            <button type="button" class="dm-faq-trigger" aria-expanded="true">
+                                <span>What are DIGIMADI’s website package prices and payment terms?</span>
+                                <i>+</i>
+                            </button>
+                            <div class="dm-faq-panel">
+                                <p>Website packages start at ₦200,000 ($133 USD) for Basic Website, ₦300,000 ($200 USD) for Business Website, ₦450,000 ($300 USD) for Professional Website, ₦750,000 ($500 USD) for Premium Enterprise, and ₦1,200,000+ ($800+ USD) for Enterprise Custom Solutions. Payment terms are 60% deposit before development begins and 40% balance before final delivery.</p>
+                            </div>
+                        </div>
+                                            <div class="dm-faq-item ">
+                            <button type="button" class="dm-faq-trigger" aria-expanded="false">
+                                <span>Are domain registration and hosting renewals included?</span>
+                                <i>+</i>
+                            </button>
+                            <div class="dm-faq-panel">
+                                <p>Domain registration and hosting renewals are charged separately unless explicitly included in your selected package. Additional requested features may also attract additional charges quoted transparently upfront.</p>
+                            </div>
+                        </div>
+                                            <div class="dm-faq-item ">
+                            <button type="button" class="dm-faq-trigger" aria-expanded="false">
+                                <span>Do you also build mobile apps and custom management systems?</span>
+                                <i>+</i>
+                            </button>
+                            <div class="dm-faq-panel">
+                                <p>Yes. Android applications start from ₦500,000 ($333), Professional mobile apps from ₦900,000 ($600), Advanced mobile apps from ₦1,500,000+ ($1,000+), Inventory management from ₦450,000+ ($300+), School management from ₦700,000+ ($467+), Hospital management from ₦900,000+ ($600+), and Custom business software from ₦1,200,000+ ($800+).</p>
+                            </div>
+                        </div>
+                                            <div class="dm-faq-item ">
+                            <button type="button" class="dm-faq-trigger" aria-expanded="false">
+                                <span>Can I add extra pages, logo design, SEO, or monthly maintenance?</span>
+                                <i>+</i>
+                            </button>
+                            <div class="dm-faq-panel">
+                                <p>Yes. You can add Extra website pages (₦20,000 / $13), Logo design (₦35,000 / $23), Website redesign (₦100,000+ / $67+), SEO services (₦60,000+ / $40+), Speed optimization (₦40,000 / $27), Content writing (₦40,000+ / $27+), or Monthly website maintenance (₦30,000/mo / $20/mo).</p>
+                            </div>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="dm-cta-banner" style="background-image: url('assets/images/cta-agency-hub.jpg');">
+                <div class="dm-cta-scrim"></div>
+                <div class="dm-cta-inner">
+                    <div>
+                        <span class="dm-eyebrow-teal">DIGIMADI – Building Tomorrow's Digital Possibilities Today</span>
+                        <h2>Ready to Build Something Amazing?</h2>
+                        <p>Your next big idea could be the beginning of something extraordinary. Let's work together to create something powerful, modern, and meaningful.</p>
+                    </div>
+                    <a href="#contact" class="dm-btn dm-btn-primary dm-btn-lg">Get Started</a>
+                </div>
+            </div>
+
+            <div class="dm-contact-grid" id="contact">
+                <div class="dm-contact-info">
+                    <span class="dm-eyebrow-light">Contact DIGIMADI</span>
+                    <h2>Let's discuss your idea.</h2>
+                    <p>Share your project requirements below to receive a suitable quotation tailored to your goals and budget.</p>
+
+                    <div class="dm-process-steps">
+                        <div class="dm-step-row">
+                            <span>01</span>
+                            <div>
+                                <strong>Tell Us About Your Idea</strong>
+                                <small>Whether it is a website, mobile app, e-commerce store, or custom system.</small>
+                            </div>
+                        </div>
+                        <div class="dm-step-row">
+                            <span>02</span>
+                            <div>
+                                <strong>Custom Scope &amp; Quotation</strong>
+                                <small>DIGIMADI confirms deliverables, timeline, and a tailored quote for your budget.</small>
+                            </div>
+                        </div>
+                        <div class="dm-step-row">
+                            <span>03</span>
+                            <div>
+                                <strong>Design, Development &amp; Support</strong>
+                                <small>We bring creativity and technology together and support your growth after launch.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="dm-contact-form" id="dmContactForm" novalidate>
+                    <input type="hidden" name="csrf_token" value="static-preview">
+
+                    <div class="dm-form-row-2">
+                        <div class="dm-field">
+                            <label for="dmFullName">Full Name *</label>
+                            <input type="text" id="dmFullName" name="full_name" placeholder="Your full name" required>
+                        </div>
+                        <div class="dm-field">
+                            <label for="dmEmail">Email Address *</label>
+                            <input type="email" id="dmEmail" name="email" placeholder="you@company.com" required>
+                        </div>
+                    </div>
+
+                    <div class="dm-form-row-2">
+                        <div class="dm-field">
+                            <label for="dmPhone">Phone Number</label>
+                            <input type="tel" id="dmPhone" name="phone" placeholder="+234 ...">
+                        </div>
+                        <div class="dm-field">
+                            <label for="dmCompany">Brand / Organization</label>
+                            <input type="text" id="dmCompany" name="company" placeholder="Business or organization name">
+                        </div>
+                    </div>
+
+                    <div class="dm-form-row-2">
+                        <div class="dm-field">
+                            <label for="dmServiceType">Service Needed *</label>
+                            <select id="dmServiceType" name="service_type" required>
+                                <option value="">Select service...</option>
+                                                                    <option value="Website Design and Development">Website Design and Development</option>
+                                                                    <option value="Mobile Application Development">Mobile Application Development</option>
+                                                                    <option value="Custom Software Development">Custom Software Development</option>
+                                                                    <option value="E-commerce Solutions">E-commerce Solutions</option>
+                                                                    <option value="UI/UX Design">UI/UX Design</option>
+                                                                    <option value="Graphic Design and Branding">Graphic Design and Branding</option>
+                                                                    <option value="Digital Marketing">Digital Marketing</option>
+                                                                    <option value="Website Maintenance and Technical Support">Website Maintenance and Technical Support</option>
+                                                                    <option value="Business Automation and Digital Solutions">Business Automation and Digital Solutions</option>
+                                                                <option value="Custom / Multiple Services">Custom / Multiple Services</option>
+                            </select>
+                        </div>
+                        <div class="dm-field">
+                            <label for="dmBudgetTier">Preferred Package</label>
+                            <select id="dmBudgetTier" name="budget_tier">
+                                <option value="">Select package...</option>
+                                                                    <option value="01. Basic Website (₦200,000)">
+                                        01. Basic Website — ₦200,000 ($133 USD)                                    </option>
+                                                                    <option value="02. Business Website (₦300,000)">
+                                        02. Business Website — ₦300,000 ($200 USD)                                    </option>
+                                                                    <option value="03. Professional Website (₦450,000)">
+                                        03. Professional Website — ₦450,000 ($300 USD)                                    </option>
+                                                                    <option value="04. Premium Enterprise Website (₦750,000)">
+                                        04. Premium Enterprise Website — ₦750,000 ($500 USD)                                    </option>
+                                                                    <option value="05. Enterprise Custom Solution (₦1,200,000+)">
+                                        05. Enterprise Custom Solution — ₦1,200,000+ ($800+ USD)                                    </option>
+                                                                <option value="Mobile App Package (from ₦500,000)">Mobile App Package (from ₦500,000 / $333)</option>
+                                <option value="Custom Software / Management System (from ₦450,000)">Custom Software / System (from ₦450,000 / $300)</option>
+                                <option value="Custom Estimate Attached">Custom Quotation / Estimate</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="dm-field">
+                        <label for="dmMessage">Project Goals &amp; Details *</label>
+                        <textarea id="dmMessage" name="message" rows="4" placeholder="Tell us about your business, ideas, required features, or questions..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="dm-btn dm-btn-primary dm-btn-lg dm-w-full" id="dmContactSubmit">
+                        Submit Project Brief
+                    </button>
+                    <div class="dm-form-feedback" id="dmContactFeedback" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script id="dmCapabilitiesPayload" type="application/json">[{"id":"svc-web","num":"01","title":"Website Design and Development","short":"Professional, responsive & modern websites","description":"We design and develop professional, responsive, and modern websites that help businesses establish a strong online presence. Whether you need a simple business website or a complex platform, we create websites that represent your brand and provide an excellent user experience.","deliverables":["Business websites","Corporate websites","Personal portfolio websites","Educational websites","Hospital and healthcare websites","E-commerce websites","Real estate websites","Restaurant websites","Landing pages","Custom web applications"],"image":"assets/images/hero-laptop-scene.jpg"},{"id":"svc-mobile","num":"02","title":"Mobile Application Development","short":"Android, iOS & custom business apps","description":"We develop modern mobile applications designed to make everyday tasks easier and improve how businesses interact with their customers. Our applications are developed with functionality, performance, and user experience in mind.","deliverables":["Android applications","iOS applications","Business applications","Shopping applications","Educational applications","Booking applications","Custom mobile applications"],"image":"assets/images/hero-devices-scene.jpg"},{"id":"svc-software","num":"03","title":"Custom Software Development","short":"Management systems & custom business software","description":"Every business has unique needs. We create customized software solutions that help organizations manage operations, save time, and improve productivity.","deliverables":["School management systems","Hospital management systems","Inventory management systems","Business management systems","Point-of-sale systems","Customer management systems","Administrative dashboards","Custom business software"],"image":"assets/images/portfolio-fintech.jpg"},{"id":"svc-ecommerce","num":"04","title":"E-commerce Solutions","short":"Online stores, checkout & payment integration","description":"We help businesses sell products and services online through modern e-commerce platforms. Our solutions provide businesses with professional online stores where customers can explore products, place orders, and interact with the brand.","deliverables":["Product management & catalogue","Shopping carts","Checkout systems","Payment integration","Order tracking & management"],"image":"assets/images/portfolio-commerce.jpg"},{"id":"svc-uiux","num":"05","title":"UI/UX Design","short":"Modern, accessible & user-friendly interfaces","description":"We create modern and user-friendly interfaces that make websites and applications attractive, accessible, and easy to navigate. Our design process focuses on understanding users, improving usability, and creating enjoyable digital experiences.","deliverables":["User research & wireframing","High-fidelity UI design","Interactive prototypes","Design systems & accessibility"],"image":"assets/images/hero-studio-reel.jpg"},{"id":"svc-branding","num":"06","title":"Graphic Design and Branding","short":"Logos, brand identity & promotional graphics","description":"Your brand deserves a unique identity. We help businesses communicate their identity through professional visual designs and creative branding solutions.","deliverables":["Logo design","Brand identity","Business cards","Flyers and posters","Social media designs","Company profiles","Promotional graphics"],"image":"assets/images/portfolio-media.jpg"},{"id":"svc-marketing","num":"07","title":"Digital Marketing","short":"Online visibility, SEO & brand promotion","description":"We help businesses improve their online visibility, reach their target audience, and build stronger relationships with customers.","deliverables":["Social media marketing","Search engine optimization","Content creation","Online advertising","Brand promotion"],"image":"assets/images/cta-agency-hub.jpg"},{"id":"svc-support","num":"08","title":"Website Maintenance and Technical Support","short":"Updates, troubleshooting & speed optimization","description":"We provide technical support and maintenance services to help keep websites functioning properly, securely, and reliably around the clock.","deliverables":["Regular updates & security checks","Troubleshooting & fixes","Performance improvements","Content updates & general support"],"image":"assets/images/hero-laptop-scene.jpg"},{"id":"svc-automation","num":"09","title":"Business Automation and Digital Solutions","short":"Automated workflows & operational efficiency","description":"We help businesses reduce repetitive tasks and improve efficiency through digital tools and automation. From automated workflows to custom management systems, we develop solutions that make business processes easier.","deliverables":["Automated business workflows","Custom operations portals","API & tool integrations","Reporting & data pipelines"],"image":"assets/images/portfolio-fintech.jpg"}]</script>
+<script id="dmDeviceLabPayload" type="application/json">[{"id":"software","tab":"Custom Software & Dashboards","title":"Business Systems Built Around Your Workflow","desc":"From school, hospital, and inventory systems to POS and customer portals, we build software that saves time and improves productivity.","image":"assets/images/portfolio-fintech.jpg","bullets":["Administrative dashboards with clean PHP & database backends","Automated workflows that eliminate repetitive manual tasks","Responsive layouts built for office desktops and mobile managers"]},{"id":"ecommerce","tab":"E-Commerce & Online Stores","title":"Sell Products & Services With Confidence","desc":"Give customers a modern store where they can browse catalogues, manage carts, check out smoothly, and track orders.","image":"assets/images/portfolio-commerce.jpg","bullets":["Clean product merchandising and fast mobile browsing","Payment integration where supported & order management tools","SEO-ready architecture to attract new buyers"]},{"id":"mobile","tab":"Mobile & Booking Platforms","title":"Android & iOS Apps Designed for Everyday Use","desc":"Custom mobile apps and responsive portals tailored for shopping, education, hospitality, healthcare, and customer booking.","image":"assets/images/portfolio-media.jpg","bullets":["User registration, login, and secure database synchronization","Intuitive UI/UX crafted around real user journeys","Testing, performance optimization, and deployment assistance"]}]</script>
+<script id="dmReelPayload" type="application/json">[{"code":"01","tag":"Web & Software","title":"Professional Websites & Custom Software","caption":"Modern responsive platforms, dashboards, and business systems built around your goals.","image":"assets/images/hero-laptop-scene.jpg","metric":"Web • Software • Automation"},{"code":"02","tag":"Mobile Apps","title":"Android & iOS Mobile Applications","caption":"Intuitive mobile apps engineered for performance, usability, and customer engagement.","image":"assets/images/hero-devices-scene.jpg","metric":"Android • iOS • Booking"},{"code":"03","tag":"Brand & Creative","title":"UI/UX, Branding & Digital Growth","caption":"Visual identity, product design, and marketing built to help your brand stand out.","image":"assets/images/hero-studio-reel.jpg","metric":"UI/UX • Branding • SEO"}]</script>
+
+<footer class="dm-footer">
+    <div class="dm-container">
+        <div class="dm-footer-top">
+            <div class="dm-footer-brand-col">
+                <a href="index.html#top" class="dm-footer-logo-wrap" aria-label="DIGIMADI MEDIA">
+                    <img src="assets/images/digimadi-logo-dark.png" alt="DIGIMADI MEDIA" class="dm-footer-logo">
+                </a>
+                <p class="dm-footer-desc">
+                    Your Ideas. Our Technology. Endless Possibilities. Digital technology and creative solutions built to help businesses grow, innovate, and stand out online.
+                </p>
+                <form class="dm-newsletter-form" id="dmNewsletterForm" novalidate>
+                    <label for="dmNewsletterEmail" class="dm-sr-only">Email address for studio updates</label>
+                    <div class="dm-newsletter-group">
+                        <input type="email" id="dmNewsletterEmail" name="email" placeholder="Get DIGIMADI updates & insights" required>
+                        <button type="submit">Subscribe</button>
+                    </div>
+                    <p class="dm-form-note" id="dmNewsletterStatus" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="dm-footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html#top">Home</a></li>
+                    <li><a href="about.html">About DIGIMADI</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="packages.html">Our Packages</a></li>
+                    <li><a href="index.html#portfolio">Solutions Showcase</a></li>
+                    <li><a href="index.html#contact">Contact DIGIMADI</a></li>
+                </ul>
+            </div>
+
+            <div class="dm-footer-col">
+                <h4>What We Do</h4>
+                <ul>
+                    <li><a href="services.html#svc-web">Website Design &amp; Dev</a></li>
+                    <li><a href="services.html#svc-mobile">Mobile App Development</a></li>
+                    <li><a href="services.html#svc-software">Custom Software</a></li>
+                    <li><a href="services.html#svc-ecommerce">E-Commerce Solutions</a></li>
+                    <li><a href="services.html#svc-uiux">UI/UX &amp; Branding</a></li>
+                    <li><a href="services.html#svc-automation">Business Automation</a></li>
+                </ul>
+            </div>
+
+            <div class="dm-footer-col">
+                <h4>Connect</h4>
+                <ul class="dm-footer-contact">
+                    <li><span>Email:</span> <a href="mailto:hello@digimadimedia.com">hello@digimadimedia.com</a></li>
+                    <li><span>Direct:</span> <a href="tel:+2348000000000">+234 800 000 0000</a></li>
+                    <li><span>Focus:</span> Digital Innovation &amp; Creative Solutions</li>
+                </ul>
+                <div class="dm-social-row" aria-label="Social Channels">
+                    <a href="index.html#contact" class="dm-social-pill" aria-label="X / Twitter">X</a>
+                    <a href="index.html#contact" class="dm-social-pill" aria-label="Instagram">IG</a>
+                    <a href="index.html#contact" class="dm-social-pill" aria-label="LinkedIn">IN</a>
+                    <a href="index.html#contact" class="dm-social-pill" aria-label="YouTube">YT</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="dm-footer-sectors">
+            <span class="dm-sector-label">Solutions For</span>
+            <div class="dm-sector-tags">
+                <span>Business &amp; Corporate</span>
+                <span>Education &amp; Schools</span>
+                <span>Hospitals &amp; Healthcare</span>
+                <span>E-Commerce &amp; Retail</span>
+                <span>Real Estate</span>
+                <span>Restaurants &amp; Hospitality</span>
+                <span>Startups &amp; Individuals</span>
+            </div>
+        </div>
+
+        <div class="dm-footer-bottom">
+            <p>&copy; 2026 DIGIMADI MEDIA. All rights reserved.</p>
+            <p class="dm-footer-mono">DIGIMADI &ndash; BUILDING TOMORROW'S DIGITAL POSSIBILITIES TODAY</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Case Study Detail Modal -->
+<div class="dm-modal" id="dmCaseModal" role="dialog" aria-modal="true" aria-labelledby="dmCaseTitle" hidden>
+    <div class="dm-modal-backdrop" data-modal-close></div>
+    <div class="dm-modal-card">
+        <button type="button" class="dm-modal-close" data-modal-close aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="dm-case-media">
+            <img id="dmCaseImg" src="" alt="">
+        </div>
+        <div class="dm-case-body">
+            <div class="dm-case-meta">
+                <span class="dm-pill-tag" id="dmCaseCat"></span>
+                <span class="dm-case-client" id="dmCaseClient"></span>
+            </div>
+            <h3 id="dmCaseTitle"></h3>
+            <p id="dmCaseSummary"></p>
+            <div class="dm-case-impact">
+                <strong>Key Focus</strong>
+                <span id="dmCaseImpact"></span>
+            </div>
+            <div class="dm-case-stack" id="dmCaseStack"></div>
+            <div class="dm-case-actions">
+                <a href="index.html#contact" class="dm-btn dm-btn-primary" data-modal-close>Request Similar Build</a>
+                <button type="button" class="dm-btn dm-btn-outline-dark" data-modal-close>Close Preview</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Interactive Studio Showreel Cinema Modal -->
+<div class="dm-modal dm-modal-reel" id="dmReelModal" role="dialog" aria-modal="true" aria-labelledby="dmReelTitle" hidden>
+    <div class="dm-modal-backdrop" data-modal-close></div>
+    <div class="dm-modal-card dm-reel-card">
+        <button type="button" class="dm-modal-close" data-modal-close aria-label="Close showreel">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="dm-reel-stage">
+            <div class="dm-reel-viewport">
+                <img id="dmReelImage" src="assets/images/hero-laptop-scene.jpg" alt="DIGIMADI Studio Showreel">
+                <div class="dm-reel-hud">
+                    <span class="dm-reel-code" id="dmReelCode">SCENE 01 / 03</span>
+                    <h3 id="dmReelTitle">Professional Websites &amp; Custom Software</h3>
+                    <p id="dmReelCaption">Modern responsive platforms, dashboards, and business systems built around your goals.</p>
+                </div>
+            </div>
+            <div class="dm-reel-controls">
+                <div class="dm-reel-progress" id="dmReelProgress">
+                    <span></span>
+                </div>
+                <div class="dm-reel-nav">
+                    <button type="button" id="dmReelPrev" class="dm-btn dm-btn-ghost dm-btn-sm">Prev Scene</button>
+                    <button type="button" id="dmReelToggle" class="dm-btn dm-btn-primary dm-btn-sm">Pause Reel</button>
+                    <button type="button" id="dmReelNext" class="dm-btn dm-btn-ghost dm-btn-sm">Next Scene</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="assets/js/main.js?v=1.2.0"></script>
+</body>
+</html>

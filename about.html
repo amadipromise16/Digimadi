@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DIGIMADI MEDIA engineers custom websites, mobile apps, digital commerce platforms, and cohesive media systems built for growth.">
+    <meta name="theme-color" content="#070B10">
+    <title>About DIGIMADI — Innovation, Creativity and Technology Working Together.</title>
+    <link rel="icon" type="image/png" href="assets/images/digimadi-mark.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css?v=1.2.0">
+</head>
+<body class="dm-body" data-csrf="static-preview">
+
+<!-- Brand Entrance Curtain -->
+<div class="dm-preloader" id="dmPreloader" aria-hidden="true">
+    <div class="dm-preloader-inner">
+        <img src="assets/images/digimadi-mark.png" alt="" class="dm-preloader-mark">
+        <div class="dm-preloader-word">DIGIMADI <span>MEDIA</span></div>
+        <div class="dm-preloader-bar"><span></span></div>
+    </div>
+</div>
+
+<!-- Sticky Navigation Bar -->
+<header class="dm-header" id="dmHeader">
+    <div class="dm-container dm-header-inner">
+        <a href="index.html#top" class="dm-brand" aria-label="DIGIMADI MEDIA Home">
+            <img src="assets/images/digimadi-mark.png" alt="DIGIMADI MEDIA Emblem" class="dm-brand-mark">
+            <span class="dm-brand-text">
+                <strong>DIGIMADI</strong>
+                <small>MEDIA</small>
+            </span>
+        </a>
+
+        <nav class="dm-nav" aria-label="Primary Navigation">
+                                            <div class="dm-nav-item ">
+                    <a href="index.html#top"
+                       class="dm-nav-link ">
+                        Home                                            </a>
+
+                                    </div>
+                                            <div class="dm-nav-item has-dropdown">
+                    <a href="services.html"
+                       class="dm-nav-link ">
+                        Services                                                    <svg class="dm-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                                            </a>
+
+                                            <div class="dm-dropdown" role="menu">
+                                                            <a href="services.html#svc-web" class="dm-dropdown-item" role="menuitem">
+                                    <strong>Website Design &amp; Development</strong>
+                                    <span>Business, corporate, portfolio &amp; custom web platforms</span>
+                                </a>
+                                                            <a href="services.html#svc-mobile" class="dm-dropdown-item" role="menuitem">
+                                    <strong>Mobile App Development</strong>
+                                    <span>Android, iOS, booking &amp; shopping mobile apps</span>
+                                </a>
+                                                            <a href="services.html#svc-software" class="dm-dropdown-item" role="menuitem">
+                                    <strong>Custom Software &amp; Automation</strong>
+                                    <span>Management systems, POS &amp; workflow automation</span>
+                                </a>
+                                                            <a href="services.html" class="dm-dropdown-item" role="menuitem">
+                                    <strong>All 9 Digital Services</strong>
+                                    <span>UI/UX, branding, e-commerce, marketing &amp; support</span>
+                                </a>
+                                                    </div>
+                                    </div>
+                                            <div class="dm-nav-item ">
+                    <a href="index.html#portfolio"
+                       class="dm-nav-link ">
+                        Portfolio                                            </a>
+
+                                    </div>
+                                            <div class="dm-nav-item ">
+                    <a href="packages.html"
+                       class="dm-nav-link ">
+                        Packages                                            </a>
+
+                                    </div>
+                                            <div class="dm-nav-item ">
+                    <a href="about.html"
+                       class="dm-nav-link is-active">
+                        About                                            </a>
+
+                                    </div>
+                                            <div class="dm-nav-item ">
+                    <a href="index.html#contact"
+                       class="dm-nav-link ">
+                        Contact                                            </a>
+
+                                    </div>
+                    </nav>
+
+        <div class="dm-header-actions">
+            <a href="index.html#estimator" class="dm-btn dm-btn-ghost dm-btn-sm dm-hide-sm">Estimate Scope</a>
+            <a href="index.html#contact" class="dm-btn dm-btn-primary dm-btn-sm">
+                <span>Start a Project</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <button type="button" class="dm-menu-toggle" id="dmMenuToggle" aria-label="Open navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Full-Height Mobile Drawer -->
+<aside class="dm-drawer" id="dmDrawer" aria-hidden="true">
+    <div class="dm-drawer-head">
+        <a href="index.html#top" class="dm-brand" data-drawer-close>
+            <img src="assets/images/digimadi-mark.png" alt="DIGIMADI MEDIA" class="dm-brand-mark">
+            <span class="dm-brand-text">
+                <strong>DIGIMADI</strong>
+                <small>MEDIA</small>
+            </span>
+        </a>
+        <button type="button" class="dm-drawer-close" id="dmDrawerClose" aria-label="Close navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="dm-drawer-links">
+                    <a href="index.html#top" class="dm-drawer-link " data-drawer-close>
+                <span>Home</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+                    <a href="services.html" class="dm-drawer-link " data-drawer-close>
+                <span>Services</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+                    <a href="index.html#portfolio" class="dm-drawer-link " data-drawer-close>
+                <span>Portfolio</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+                    <a href="packages.html" class="dm-drawer-link " data-drawer-close>
+                <span>Packages</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+                    <a href="about.html" class="dm-drawer-link is-active" data-drawer-close>
+                <span>About</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+                    <a href="index.html#contact" class="dm-drawer-link " data-drawer-close>
+                <span>Contact</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            </div>
+
+    <div class="dm-drawer-foot">
+        <a href="index.html#estimator" class="dm-btn dm-btn-outline dm-w-full" data-drawer-close>Build Scope Estimate</a>
+        <a href="index.html#contact" class="dm-btn dm-btn-primary dm-w-full" data-drawer-close>Start Your Project</a>
+        <p class="dm-drawer-meta">hello@digimadimedia.com &bull; Digital Innovation &amp; Creative Solutions</p>
+    </div>
+</aside>
+<div class="dm-drawer-backdrop" id="dmDrawerBackdrop"></div>
+
+<main id="top">
+
+    <!-- =======================================================================
+         ABOUT DIGIMADI
+    ======================================================================== -->
+    <section class="dm-section dm-section-dark dm-subpage-hero">
+        <div class="dm-container">
+            <span class="dm-eyebrow-light">About DIGIMADI</span>
+            <h1 class="dm-hero-title">Innovation, Creativity and Technology Working Together.</h1>
+            <div class="dm-subpage-lead-grid">
+                                    <p class="dm-subpage-para">DIGIMADI is a digital technology and creative solutions company committed to transforming ideas into innovative digital products.</p>
+                                    <p class="dm-subpage-para">We exist to help businesses, entrepreneurs, startups, organizations, and individuals take advantage of the opportunities that technology provides.</p>
+                                    <p class="dm-subpage-para">In today&#039;s rapidly changing digital world, having a strong online presence is no longer just an option; it is an important part of business growth. That is why DIGIMADI focuses on providing professional, reliable, and innovative digital solutions that help our clients stand out.</p>
+                                    <p class="dm-subpage-para">From designing beautiful and responsive websites to developing powerful mobile applications and customized software, we bring creativity and technology together to solve problems and create opportunities.</p>
+                            </div>
+            <div class="dm-hero-cta-row">
+                <a href="index.html#contact" class="dm-btn dm-btn-primary dm-btn-lg">Work With DIGIMADI</a>
+                <a href="services.html" class="dm-btn dm-btn-glass dm-btn-lg">Explore Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="dm-section dm-section-light dm-reveal">
+        <div class="dm-container">
+            <div class="dm-story-layout">
+                <div>
+                    <span class="dm-eyebrow-dark">Our Story</span>
+                    <h2 class="dm-heading-dark">Technology should make life easier, businesses stronger, and possibilities greater.</h2>
+                                            <p class="dm-body-dark">DIGIMADI was established around a simple idea: technology should make life easier, businesses stronger, and possibilities greater.</p>
+                                            <p class="dm-body-dark">We recognized that many individuals and businesses have amazing ideas but need the right technical support to bring them to life.</p>
+                                            <p class="dm-body-dark">DIGIMADI aims to bridge that gap by providing accessible digital services, creative thinking, and modern technology solutions.</p>
+                                            <p class="dm-body-dark">Our goal is to become a trusted digital partner for businesses and individuals looking to grow, innovate, and succeed.</p>
+                                    </div>
+                <div class="dm-story-media">
+                    <img src="assets/images/hero-studio-reel.jpg" alt="DIGIMADI Creative and Technology Studio">
+                </div>
+            </div>
+
+            <div class="dm-mv-grid">
+                <article class="dm-mv-card is-dark">
+                    <span class="dm-eyebrow-light">Our Mission</span>
+                    <h3>Empowering Through Accessible Technology</h3>
+                    <p>Our mission is to empower businesses and individuals through innovative digital solutions, professional creativity, and accessible technology. We aim to create products and services that improve productivity, strengthen brands, simplify business operations, and open doors to new opportunities.</p>
+                </article>
+                <article class="dm-mv-card">
+                    <span class="dm-eyebrow-dark">Our Vision</span>
+                    <h3>Excellence Across Web, Software &amp; Media</h3>
+                    <p>To become a leading and trusted digital technology brand recognized for excellence in website development, software innovation, application development, and creative digital services.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="dm-section dm-section-dark dm-reveal">
+        <div class="dm-container">
+            <div class="dm-section-head dm-center">
+                <span class="dm-eyebrow-light">Our Core Values</span>
+                <h2 class="dm-heading-light">Principles That Guide Every Build</h2>
+            </div>
+
+            <div class="dm-values-grid">
+                                    <article class="dm-value-card dm-reveal-child">
+                        <span class="dm-value-num">01</span>
+                        <h3>Innovation</h3>
+                        <p>We embrace new ideas and modern technologies to create better solutions.</p>
+                    </article>
+                                    <article class="dm-value-card dm-reveal-child">
+                        <span class="dm-value-num">02</span>
+                        <h3>Quality</h3>
+                        <p>We believe every project deserves attention to detail and professional execution.</p>
+                    </article>
+                                    <article class="dm-value-card dm-reveal-child">
+                        <span class="dm-value-num">03</span>
+                        <h3>Creativity</h3>
+                        <p>We approach every project with fresh ideas and unique perspectives.</p>
+                    </article>
+                                    <article class="dm-value-card dm-reveal-child">
+                        <span class="dm-value-num">04</span>
+                        <h3>Integrity</h3>
+                        <p>We value honesty, transparency, and trust in every relationship.</p>
+                    </article>
+                                    <article class="dm-value-card dm-reveal-child">
+                        <span class="dm-value-num">05</span>
+                        <h3>Customer Satisfaction</h3>
+                        <p>Our clients&#039; goals and experiences remain important throughout every project.</p>
+                    </article>
+                                    <article class="dm-value-card dm-reveal-child">
+                        <span class="dm-value-num">06</span>
+                        <h3>Continuous Improvement</h3>
+                        <p>We constantly seek better ways to deliver value through technology.</p>
+                    </article>
+                            </div>
+        </div>
+    </section>
+
+    <section class="dm-section dm-section-light dm-reveal">
+        <div class="dm-container">
+            <div class="dm-diff-grid">
+                <div class="dm-diff-box">
+                    <span class="dm-eyebrow-dark">Why We Are Different</span>
+                    <h2>Tailored to Your Vision — Never One-Size-Fits-All.</h2>
+                                            <p class="dm-body-dark">At DIGIMADI, we don&#039;t believe in one-size-fits-all solutions. Every business has different goals, challenges, and expectations.</p>
+                                            <p class="dm-body-dark">We take time to understand what our clients need before developing solutions that match their vision.</p>
+                                            <p class="dm-body-dark">We focus on creating digital experiences that are visually attractive, easy to use, functional, and built with growth in mind.</p>
+                                    </div>
+                <div class="dm-promise-box">
+                    <span class="dm-eyebrow-teal">Our Promise</span>
+                    <h2>Digital Solutions That Make a Lasting Difference.</h2>
+                    <p>When you choose DIGIMADI, you choose a team that values your ideas and works towards turning them into reality. We are not just interested in completing projects. We want to help create digital solutions that make a lasting difference.</p>
+                    <p class="dm-promise-closing">DIGIMADI – Building Tomorrow&#039;s Digital Possibilities Today.</p>
+                    <a href="index.html#contact" class="dm-btn dm-btn-primary">Start a Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="dm-footer">
+    <div class="dm-container">
+        <div class="dm-footer-top">
+            <div class="dm-footer-brand-col">
+                <a href="index.html#top" class="dm-footer-logo-wrap" aria-label="DIGIMADI MEDIA">
+                    <img src="assets/images/digimadi-logo-dark.png" alt="DIGIMADI MEDIA" class="dm-footer-logo">
+                </a>
+                <p class="dm-footer-desc">
+                    Your Ideas. Our Technology. Endless Possibilities. Digital technology and creative solutions built to help businesses grow, innovate, and stand out online.
+                </p>
+                <form class="dm-newsletter-form" id="dmNewsletterForm" novalidate>
+                    <label for="dmNewsletterEmail" class="dm-sr-only">Email address for studio updates</label>
+                    <div class="dm-newsletter-group">
+                        <input type="email" id="dmNewsletterEmail" name="email" placeholder="Get DIGIMADI updates & insights" required>
+                        <button type="submit">Subscribe</button>
+                    </div>
+                    <p class="dm-form-note" id="dmNewsletterStatus" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="dm-footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html#top">Home</a></li>
+                    <li><a href="about.html">About DIGIMADI</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="packages.html">Our Packages</a></li>
+                    <li><a href="index.html#portfolio">Solutions Showcase</a></li>
+                    <li><a href="index.html#contact">Contact DIGIMADI</a></li>
+                </ul>
+            </div>
+
+            <div class="dm-footer-col">
+                <h4>What We Do</h4>
+                <ul>
+                    <li><a href="services.html#svc-web">Website Design &amp; Dev</a></li>
+                    <li><a href="services.html#svc-mobile">Mobile App Development</a></li>
+                    <li><a href="services.html#svc-software">Custom Software</a></li>
+                    <li><a href="services.html#svc-ecommerce">E-Commerce Solutions</a></li>
+                    <li><a href="services.html#svc-uiux">UI/UX &amp; Branding</a></li>
+                    <li><a href="services.html#svc-automation">Business Automation</a></li>
+                </ul>
+            </div>
+
+            <div class="dm-footer-col">
+                <h4>Connect</h4>
+                <ul class="dm-footer-contact">
+                    <li><span>Email:</span> <a href="mailto:hello@digimadimedia.com">hello@digimadimedia.com</a></li>
+                    <li><span>Direct:</span> <a href="tel:+2348000000000">+234 800 000 0000</a></li>
+                    <li><span>Focus:</span> Digital Innovation &amp; Creative Solutions</li>
+                </ul>
+                <div class="dm-social-row" aria-label="Social Channels">
+                    <a href="index.html#contact" class="dm-social-pill" aria-label="X / Twitter">X</a>
+                    <a href="index.html#contact" class="dm-social-pill" aria-label="Instagram">IG</a>
+                    <a href="index.html#contact" class="dm-social-pill" aria-label="LinkedIn">IN</a>
+                    <a href="index.html#contact" class="dm-social-pill" aria-label="YouTube">YT</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="dm-footer-sectors">
+            <span class="dm-sector-label">Solutions For</span>
+            <div class="dm-sector-tags">
+                <span>Business &amp; Corporate</span>
+                <span>Education &amp; Schools</span>
+                <span>Hospitals &amp; Healthcare</span>
+                <span>E-Commerce &amp; Retail</span>
+                <span>Real Estate</span>
+                <span>Restaurants &amp; Hospitality</span>
+                <span>Startups &amp; Individuals</span>
+            </div>
+        </div>
+
+        <div class="dm-footer-bottom">
+            <p>&copy; 2026 DIGIMADI MEDIA. All rights reserved.</p>
+            <p class="dm-footer-mono">DIGIMADI &ndash; BUILDING TOMORROW'S DIGITAL POSSIBILITIES TODAY</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Case Study Detail Modal -->
+<div class="dm-modal" id="dmCaseModal" role="dialog" aria-modal="true" aria-labelledby="dmCaseTitle" hidden>
+    <div class="dm-modal-backdrop" data-modal-close></div>
+    <div class="dm-modal-card">
+        <button type="button" class="dm-modal-close" data-modal-close aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="dm-case-media">
+            <img id="dmCaseImg" src="" alt="">
+        </div>
+        <div class="dm-case-body">
+            <div class="dm-case-meta">
+                <span class="dm-pill-tag" id="dmCaseCat"></span>
+                <span class="dm-case-client" id="dmCaseClient"></span>
+            </div>
+            <h3 id="dmCaseTitle"></h3>
+            <p id="dmCaseSummary"></p>
+            <div class="dm-case-impact">
+                <strong>Key Focus</strong>
+                <span id="dmCaseImpact"></span>
+            </div>
+            <div class="dm-case-stack" id="dmCaseStack"></div>
+            <div class="dm-case-actions">
+                <a href="index.html#contact" class="dm-btn dm-btn-primary" data-modal-close>Request Similar Build</a>
+                <button type="button" class="dm-btn dm-btn-outline-dark" data-modal-close>Close Preview</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Interactive Studio Showreel Cinema Modal -->
+<div class="dm-modal dm-modal-reel" id="dmReelModal" role="dialog" aria-modal="true" aria-labelledby="dmReelTitle" hidden>
+    <div class="dm-modal-backdrop" data-modal-close></div>
+    <div class="dm-modal-card dm-reel-card">
+        <button type="button" class="dm-modal-close" data-modal-close aria-label="Close showreel">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="dm-reel-stage">
+            <div class="dm-reel-viewport">
+                <img id="dmReelImage" src="assets/images/hero-laptop-scene.jpg" alt="DIGIMADI Studio Showreel">
+                <div class="dm-reel-hud">
+                    <span class="dm-reel-code" id="dmReelCode">SCENE 01 / 03</span>
+                    <h3 id="dmReelTitle">Professional Websites &amp; Custom Software</h3>
+                    <p id="dmReelCaption">Modern responsive platforms, dashboards, and business systems built around your goals.</p>
+                </div>
+            </div>
+            <div class="dm-reel-controls">
+                <div class="dm-reel-progress" id="dmReelProgress">
+                    <span></span>
+                </div>
+                <div class="dm-reel-nav">
+                    <button type="button" id="dmReelPrev" class="dm-btn dm-btn-ghost dm-btn-sm">Prev Scene</button>
+                    <button type="button" id="dmReelToggle" class="dm-btn dm-btn-primary dm-btn-sm">Pause Reel</button>
+                    <button type="button" id="dmReelNext" class="dm-btn dm-btn-ghost dm-btn-sm">Next Scene</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="assets/js/main.js?v=1.2.0"></script>
+</body>
+</html>
