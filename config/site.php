@@ -1,6 +1,6 @@
 <?php
 /**
- * DIGIMADI MEDIA — Core Site Configuration & Runtime Bootstrap
+ * DIGIMADI — Core Site Configuration & Runtime Bootstrap
  */
 
 declare(strict_types=1);
@@ -9,12 +9,14 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-define('SITE_NAME', 'DIGIMADI MEDIA');
-define('SITE_TAGLINE', 'Digital Engineering, Brand & Media Systems');
+define('SITE_NAME', 'DIGIMADI');
+define('SITE_FULL_NAME', 'DIGIMADI MEDIA');
+define('SITE_TAGLINE', 'Transforming Ideas Into Powerful Digital Experiences');
+define('SITE_SLOGAN', 'Your Ideas. Our Technology. Endless Possibilities.');
 define('SITE_DOMAIN', 'digimadimedia.com');
 define('SITE_EMAIL', 'hello@digimadimedia.com');
 define('SITE_PHONE', '+234 800 000 0000');
-define('SITE_LOCATION', 'Lagos • Abuja • Remote Worldwide');
+define('SITE_LOCATION', 'Digital Innovation & Creative Solutions');
 define('ROOT_PATH', dirname(__DIR__));
 define('STORAGE_PATH', ROOT_PATH . DIRECTORY_SEPARATOR . 'storage');
 
@@ -35,23 +37,22 @@ define('BRAND_COLORS', [
 
 /**
  * Navigation Configuration
- * Subpages can be swapped from anchor routes to dedicated PHP templates via page.php
  */
 define('NAV_ITEMS', [
     ['label' => 'Home', 'href' => 'index.php#top', 'slug' => 'home'],
     [
         'label'    => 'Services',
-        'href'     => 'index.php#capabilities',
+        'href'     => 'page.php?slug=services',
         'slug'     => 'services',
         'children' => [
-            ['label' => 'Web Platforms & Architecture', 'href' => 'index.php#capabilities', 'desc' => 'High-speed custom websites & enterprise portals'],
-            ['label' => 'Mobile App Engineering', 'href' => 'index.php#device-lab', 'desc' => 'Native-feel iOS & Android digital products'],
-            ['label' => 'Digital Media & Brand Identity', 'href' => 'index.php#capabilities', 'desc' => 'Visual systems, UI/UX & motion direction'],
-            ['label' => 'E-Commerce & Growth', 'href' => 'index.php#packages', 'desc' => 'Conversion-engineered storefronts & SEO'],
+            ['label' => 'Website Design & Development', 'href' => 'page.php?slug=services#svc-web', 'desc' => 'Business, corporate, portfolio & custom web platforms'],
+            ['label' => 'Mobile App Development', 'href' => 'page.php?slug=services#svc-mobile', 'desc' => 'Android, iOS, booking & shopping mobile apps'],
+            ['label' => 'Custom Software & Automation', 'href' => 'page.php?slug=services#svc-software', 'desc' => 'Management systems, POS & workflow automation'],
+            ['label' => 'All 9 Digital Services', 'href' => 'page.php?slug=services', 'desc' => 'UI/UX, branding, e-commerce, marketing & support'],
         ],
     ],
     ['label' => 'Portfolio', 'href' => 'index.php#portfolio', 'slug' => 'portfolio'],
-    ['label' => 'Packages', 'href' => 'index.php#packages', 'slug' => 'packages'],
+    ['label' => 'Packages', 'href' => 'page.php?slug=packages', 'slug' => 'packages'],
     ['label' => 'About', 'href' => 'page.php?slug=about', 'slug' => 'about'],
     ['label' => 'Contact', 'href' => 'index.php#contact', 'slug' => 'contact'],
 ]);

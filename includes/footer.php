@@ -1,6 +1,6 @@
 <?php
 /**
- * DIGIMADI MEDIA — Global Footer & Interactive Cinema / Case-Study Modals
+ * DIGIMADI — Global Footer & Interactive Cinema / Case-Study Modals
  */
 
 declare(strict_types=1);
@@ -13,12 +13,12 @@ declare(strict_types=1);
                     <img src="assets/images/digimadi-logo-dark.png" alt="DIGIMADI MEDIA" class="dm-footer-logo">
                 </a>
                 <p class="dm-footer-desc">
-                    Digital engineering, product design, and media systems built to give ambitious organizations unmistakable authority online.
+                    <?= e(SITE_SLOGAN) ?> Digital technology and creative solutions built to help businesses grow, innovate, and stand out online.
                 </p>
                 <form class="dm-newsletter-form" id="dmNewsletterForm" novalidate>
                     <label for="dmNewsletterEmail" class="dm-sr-only">Email address for studio updates</label>
                     <div class="dm-newsletter-group">
-                        <input type="email" id="dmNewsletterEmail" name="email" placeholder="Get studio insights & launch notes" required>
+                        <input type="email" id="dmNewsletterEmail" name="email" placeholder="Get DIGIMADI updates & insights" required>
                         <button type="submit">Subscribe</button>
                     </div>
                     <p class="dm-form-note" id="dmNewsletterStatus" aria-live="polite"></p>
@@ -29,23 +29,23 @@ declare(strict_types=1);
                 <h4>Navigation</h4>
                 <ul>
                     <li><a href="index.php#top">Home</a></li>
-                    <li><a href="index.php#capabilities">Capabilities</a></li>
-                    <li><a href="index.php#portfolio">Selected Work</a></li>
-                    <li><a href="index.php#packages">Engagement Tiers</a></li>
-                    <li><a href="page.php?slug=about">About Studio</a></li>
-                    <li><a href="index.php#contact">Start a Project</a></li>
+                    <li><a href="page.php?slug=about">About DIGIMADI</a></li>
+                    <li><a href="page.php?slug=services">Our Services</a></li>
+                    <li><a href="page.php?slug=packages">Our Packages</a></li>
+                    <li><a href="index.php#portfolio">Solutions Showcase</a></li>
+                    <li><a href="index.php#contact">Contact DIGIMADI</a></li>
                 </ul>
             </div>
 
             <div class="dm-footer-col">
-                <h4>Core Disciplines</h4>
+                <h4>What We Do</h4>
                 <ul>
-                    <li><a href="index.php#capabilities">Website Architecture</a></li>
-                    <li><a href="index.php#capabilities">Custom Web Applications</a></li>
-                    <li><a href="index.php#device-lab">Mobile App Engineering</a></li>
-                    <li><a href="index.php#capabilities">E-Commerce Storefronts</a></li>
-                    <li><a href="index.php#capabilities">Brand &amp; Digital Media</a></li>
-                    <li><a href="index.php#estimator">Scope Estimator</a></li>
+                    <li><a href="page.php?slug=services#svc-web">Website Design &amp; Dev</a></li>
+                    <li><a href="page.php?slug=services#svc-mobile">Mobile App Development</a></li>
+                    <li><a href="page.php?slug=services#svc-software">Custom Software</a></li>
+                    <li><a href="page.php?slug=services#svc-ecommerce">E-Commerce Solutions</a></li>
+                    <li><a href="page.php?slug=services#svc-uiux">UI/UX &amp; Branding</a></li>
+                    <li><a href="page.php?slug=services#svc-automation">Business Automation</a></li>
                 </ul>
             </div>
 
@@ -54,33 +54,33 @@ declare(strict_types=1);
                 <ul class="dm-footer-contact">
                     <li><span>Email:</span> <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a></li>
                     <li><span>Direct:</span> <a href="tel:<?= e(preg_replace('/[^+\d]/', '', SITE_PHONE)) ?>"><?= e(SITE_PHONE) ?></a></li>
-                    <li><span>Footprint:</span> <?= e(SITE_LOCATION) ?></li>
+                    <li><span>Focus:</span> <?= e(SITE_LOCATION) ?></li>
                 </ul>
                 <div class="dm-social-row" aria-label="Social Channels">
-                    <a href="#contact" class="dm-social-pill" aria-label="X / Twitter">X</a>
-                    <a href="#contact" class="dm-social-pill" aria-label="Instagram">IG</a>
-                    <a href="#contact" class="dm-social-pill" aria-label="LinkedIn">IN</a>
-                    <a href="#contact" class="dm-social-pill" aria-label="YouTube">YT</a>
+                    <a href="index.php#contact" class="dm-social-pill" aria-label="X / Twitter">X</a>
+                    <a href="index.php#contact" class="dm-social-pill" aria-label="Instagram">IG</a>
+                    <a href="index.php#contact" class="dm-social-pill" aria-label="LinkedIn">IN</a>
+                    <a href="index.php#contact" class="dm-social-pill" aria-label="YouTube">YT</a>
                 </div>
             </div>
         </div>
 
         <div class="dm-footer-sectors">
-            <span class="dm-sector-label">Industries Served</span>
+            <span class="dm-sector-label">Solutions For</span>
             <div class="dm-sector-tags">
-                <span>Fintech &amp; Capital</span>
+                <span>Business &amp; Corporate</span>
+                <span>Education &amp; Schools</span>
+                <span>Hospitals &amp; Healthcare</span>
                 <span>E-Commerce &amp; Retail</span>
-                <span>Hospitality &amp; Travel</span>
-                <span>Healthcare Systems</span>
-                <span>Real Estate &amp; Architecture</span>
-                <span>Media &amp; Entertainment</span>
-                <span>SaaS &amp; Enterprise</span>
+                <span>Real Estate</span>
+                <span>Restaurants &amp; Hospitality</span>
+                <span>Startups &amp; Individuals</span>
             </div>
         </div>
 
         <div class="dm-footer-bottom">
-            <p>&copy; <?= date('Y') ?> <?= e(SITE_NAME) ?>. All rights reserved.</p>
-            <p class="dm-footer-mono">BUILT ON MODULAR PHP ARCHITECTURE &bull; READY FOR EXPANSION</p>
+            <p>&copy; <?= date('Y') ?> <?= e(SITE_FULL_NAME) ?>. All rights reserved.</p>
+            <p class="dm-footer-mono">DIGIMADI &ndash; BUILDING TOMORROW'S DIGITAL POSSIBILITIES TODAY</p>
         </div>
     </div>
 </footer>
@@ -103,7 +103,7 @@ declare(strict_types=1);
             <h3 id="dmCaseTitle"></h3>
             <p id="dmCaseSummary"></p>
             <div class="dm-case-impact">
-                <strong>Measured Outcome</strong>
+                <strong>Key Focus</strong>
                 <span id="dmCaseImpact"></span>
             </div>
             <div class="dm-case-stack" id="dmCaseStack"></div>
@@ -127,8 +127,8 @@ declare(strict_types=1);
                 <img id="dmReelImage" src="assets/images/hero-laptop-scene.jpg" alt="DIGIMADI Studio Showreel">
                 <div class="dm-reel-hud">
                     <span class="dm-reel-code" id="dmReelCode">SCENE 01 / 03</span>
-                    <h3 id="dmReelTitle">Custom Interactive Web Platforms</h3>
-                    <p id="dmReelCaption">Clean codebases, crisp motion, and tailored backend logic.</p>
+                    <h3 id="dmReelTitle">Professional Websites &amp; Custom Software</h3>
+                    <p id="dmReelCaption">Modern responsive platforms, dashboards, and business systems built around your goals.</p>
                 </div>
             </div>
             <div class="dm-reel-controls">
@@ -145,6 +145,6 @@ declare(strict_types=1);
     </div>
 </div>
 
-<script src="assets/js/main.js?v=1.0.0"></script>
+<script src="assets/js/main.js?v=1.1.0"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <?php
 /**
- * DIGIMADI MEDIA — Flagship Home Experience
+ * DIGIMADI — Flagship Home Experience
  */
 
 declare(strict_types=1);
@@ -30,7 +30,6 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
          BAND 1: HERO WITH 3-SECOND LAPTOP OPENING & CYCLING REEL (OBSIDIAN)
     ======================================================================== -->
     <section class="dm-hero">
-        <!-- Ambient cycling background backdrop -->
         <div class="dm-hero-backdrop" aria-hidden="true">
             <?php foreach ($hero['reel_scenes'] as $idx => $scene): ?>
                 <div class="dm-backdrop-slide <?= $idx === 0 ? 'is-active' : '' ?>"
@@ -41,7 +40,6 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
         </div>
 
         <div class="dm-container dm-hero-grid-layout">
-            <!-- Hero Copy Column -->
             <div class="dm-hero-copy">
                 <div class="dm-eyebrow-pill">
                     <span class="dm-pulse-dot" aria-hidden="true"></span>
@@ -63,47 +61,47 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </a>
-                    <button type="button" class="dm-btn dm-btn-glass dm-btn-lg" id="dmOpenReelBtn">
+                    <a href="<?= e($hero['cta_secondary']['href']) ?>" class="dm-btn dm-btn-glass dm-btn-lg">
+                        <span><?= e($hero['cta_secondary']['label']) ?></span>
+                    </a>
+                    <button type="button" class="dm-btn dm-btn-ghost dm-btn-lg" id="dmOpenReelBtn">
                         <span class="dm-play-circle" aria-hidden="true">
                             <svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 2.2v7.6L9.5 6 3 2.2z"/></svg>
                         </span>
-                        <span><?= e($hero['cta_secondary']['label']) ?></span>
+                        <span><?= e($hero['reel_button']) ?></span>
                     </button>
                 </div>
 
                 <div class="dm-hero-trust">
                     <div class="dm-avatar-stack" aria-hidden="true">
                         <span>DM</span>
-                        <span>KF</span>
-                        <span>AT</span>
-                        <span>LX</span>
+                        <span>UI</span>
+                        <span>APP</span>
+                        <span>DEV</span>
                     </div>
                     <div class="dm-trust-copy">
-                        <div class="dm-trust-stars" aria-label="Rated 4.9 out of 5">
-                            ★★★★★ <strong>4.9/5 Client Rating</strong>
+                        <div class="dm-trust-stars">
+                            <strong><?= e(SITE_SLOGAN) ?></strong>
                         </div>
                         <small><?= e($hero['trust_note']) ?></small>
                     </div>
                 </div>
             </div>
 
-            <!-- Hero 3-Second 3D Animated Laptop Opening + Device Showcase Stage -->
+            <!-- 3-Second 3D Animated Laptop Opening + Device Showcase Stage -->
             <div class="dm-hero-stage" id="dmHeroStage">
                 <div class="dm-stage-glow" aria-hidden="true"></div>
 
-                <!-- 3D Perspective Laptop -->
                 <div class="dm-laptop-wrap" id="dmLaptopStage">
                     <div class="dm-laptop-lid">
-                        <!-- Closed outer shell seen briefly during 3-sec opening hinge -->
                         <div class="dm-laptop-cover">
                             <img src="assets/images/digimadi-mark.png" alt="" class="dm-lid-crest">
                             <span>DIGIMADI MEDIA</span>
                         </div>
-                        <!-- Inner illuminated screen -->
                         <div class="dm-laptop-screen">
                             <div class="dm-screen-topbar">
                                 <span class="dm-dots"><i></i><i></i><i></i></span>
-                                <span class="dm-url-pill">studio.digimadimedia.com</span>
+                                <span class="dm-url-pill">digimadimedia.com</span>
                                 <span class="dm-live-pill">LIVE REEL</span>
                             </div>
 
@@ -127,12 +125,11 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                     </div>
                 </div>
 
-                <!-- Floating Companion Mobile Sync Card -->
                 <div class="dm-stage-phone" aria-hidden="true">
                     <div class="dm-phone-notch"></div>
                     <div class="dm-phone-body">
                         <img src="assets/images/digimadi-mark.png" alt="" class="dm-phone-logo">
-                        <span class="dm-phone-label">Mobile Ready</span>
+                        <span class="dm-phone-label">DIGIMADI Studio</span>
                         <div class="dm-phone-bars">
                             <span></span>
                             <span></span>
@@ -142,7 +139,6 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                     </div>
                 </div>
 
-                <!-- 3-Second Scene Timeline Controller -->
                 <div class="dm-reel-switcher" role="tablist" aria-label="Hero showcase scenes">
                     <?php foreach ($hero['reel_scenes'] as $idx => $scene): ?>
                         <button type="button"
@@ -159,7 +155,6 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
             </div>
         </div>
 
-        <!-- Capabilities Ticker Marquee -->
         <div class="dm-marquee" aria-label="Core studio capabilities">
             <div class="dm-marquee-track">
                 <?php for ($loop = 0; $loop < 2; $loop++): ?>
@@ -175,7 +170,7 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
     </section>
 
     <!-- =======================================================================
-         BAND 2: EXECUTIVE STATEMENT & METRIC CARDS (ARCHITECTURAL WHITE)
+         BAND 2: WE BUILD MORE THAN WEBSITES / WHY DIGIMADI (WHITE)
     ======================================================================== -->
     <section class="dm-section dm-section-light dm-reveal" id="overview">
         <div class="dm-container">
@@ -183,11 +178,12 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                 <div>
                     <span class="dm-eyebrow-dark"><?= e($overview['eyebrow']) ?></span>
                     <h2 class="dm-heading-dark"><?= e($overview['heading']) ?></h2>
+                    <p class="dm-intro-lead"><?= e($overview['lead']) ?></p>
                 </div>
                 <div class="dm-intro-aside">
                     <p><?= e($overview['description']) ?></p>
-                    <a href="#portfolio" class="dm-link-arrow">
-                        Explore Selected Flagships
+                    <a href="page.php?slug=about" class="dm-link-arrow">
+                        Read About DIGIMADI
                         <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
                 </div>
@@ -211,19 +207,21 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
     </section>
 
     <!-- =======================================================================
-         BAND 3: INTERACTIVE CAPABILITIES & EXPANDING STRIP (DEEP CHARCOAL)
+         BAND 3: WHAT WE DO — ALL 9 INTERACTIVE SERVICES (CHARCOAL)
     ======================================================================== -->
     <section class="dm-section dm-section-dark dm-reveal" id="capabilities">
         <div class="dm-container">
-            <div class="dm-section-head">
-                <span class="dm-eyebrow-light"><?= e($capabilities['eyebrow']) ?></span>
-                <h2 class="dm-heading-light"><?= e($capabilities['heading']) ?></h2>
-                <p class="dm-sub-light"><?= e($capabilities['subtitle']) ?></p>
+            <div class="dm-section-head-split">
+                <div>
+                    <span class="dm-eyebrow-light"><?= e($capabilities['eyebrow']) ?></span>
+                    <h2 class="dm-heading-light"><?= e($capabilities['heading']) ?></h2>
+                    <p class="dm-sub-light"><?= e($capabilities['subtitle']) ?></p>
+                </div>
+                <a href="page.php?slug=services" class="dm-btn dm-btn-glass">View All 9 Services</a>
             </div>
 
             <div class="dm-cap-layout">
-                <!-- Interactive Numbered Selector -->
-                <div class="dm-cap-list" role="tablist" aria-label="Service capabilities">
+                <div class="dm-cap-list dm-cap-list-scroll" role="tablist" aria-label="DIGIMADI Services">
                     <?php foreach ($capabilities['items'] as $idx => $cap): ?>
                         <button type="button"
                                 class="dm-cap-item <?= $idx === 0 ? 'is-active' : '' ?>"
@@ -242,12 +240,11 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                     <?php endforeach; ?>
                 </div>
 
-                <!-- Dynamic Preview Panel -->
                 <div class="dm-cap-stage">
                     <?php $firstCap = $capabilities['items'][0]; ?>
                     <div class="dm-cap-visual">
                         <img id="dmCapImg" src="<?= e($firstCap['image']) ?>" alt="<?= e($firstCap['title']) ?>">
-                        <span class="dm-cap-badge" id="dmCapNum"><?= e($firstCap['num']) ?> / DISCIPLINE</span>
+                        <span class="dm-cap-badge" id="dmCapNum"><?= e($firstCap['num']) ?> / SERVICE</span>
                     </div>
                     <div class="dm-cap-content">
                         <h3 id="dmCapTitle"><?= e($firstCap['title']) ?></h3>
@@ -257,12 +254,14 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                                 <span><?= e($del) ?></span>
                             <?php endforeach; ?>
                         </div>
-                        <a href="#contact" class="dm-btn dm-btn-primary">Discuss This Capability</a>
+                        <div class="dm-cap-actions">
+                            <a href="#contact" class="dm-btn dm-btn-primary">Get Started</a>
+                            <a href="page.php?slug=services" class="dm-btn dm-btn-ghost">Full Service Details</a>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Interactive Expanding Horizontal Visual Strip (Video-Inspired) -->
             <div class="dm-expand-strip" aria-label="Interactive discipline showcase">
                 <?php foreach (array_slice($capabilities['items'], 0, 5) as $idx => $panel): ?>
                     <div class="dm-expand-panel <?= $idx === 0 ? 'is-expanded' : '' ?>"
@@ -280,7 +279,7 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
     </section>
 
     <!-- =======================================================================
-         BAND 4: PORTFOLIO CASE STUDIES WITH LIVE MODAL (CRISP ALABASTER)
+         BAND 4: SHOWCASE & SOLUTIONS GALLERY (CRISP ALABASTER)
     ======================================================================== -->
     <section class="dm-section dm-section-alabaster dm-reveal" id="portfolio">
         <div class="dm-container">
@@ -291,7 +290,7 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                     <p class="dm-sub-dark"><?= e($portfolio['subtitle']) ?></p>
                 </div>
 
-                <div class="dm-filter-bar" role="group" aria-label="Filter portfolio by category">
+                <div class="dm-filter-bar" role="group" aria-label="Filter solutions by category">
                     <?php foreach ($portfolio['filters'] as $idx => $filter): ?>
                         <button type="button"
                                 class="dm-filter-btn <?= $idx === 0 ? 'is-active' : '' ?>"
@@ -325,7 +324,7 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                                 <button type="button"
                                         class="dm-btn dm-btn-outline-dark dm-btn-sm dm-inspect-case"
                                         data-case='<?= e(json_encode($project, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>'>
-                                    Inspect Build
+                                    Inspect Solution
                                 </button>
                             </div>
                         </div>
@@ -336,7 +335,7 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
     </section>
 
     <!-- =======================================================================
-         BAND 5: INTERACTIVE DEVICE LAB & 3D PARTICLE MESH CANVAS (OBSIDIAN)
+         BAND 5: INTERACTIVE DEVICE LAB & PARTICLE MESH CTA (OBSIDIAN)
     ======================================================================== -->
     <section class="dm-section dm-section-dark dm-lab-section dm-reveal" id="device-lab">
         <div class="dm-container">
@@ -362,7 +361,7 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                     <img id="dmLabImg" src="<?= e($firstMode['image']) ?>" alt="<?= e($firstMode['title']) ?>">
                 </div>
                 <div class="dm-lab-copy">
-                    <span class="dm-eyebrow-teal">Cross-Device Engineering</span>
+                    <span class="dm-eyebrow-teal">DIGIMADI Engineering</span>
                     <h3 id="dmLabTitle"><?= e($firstMode['title']) ?></h3>
                     <p id="dmLabDesc"><?= e($firstMode['desc']) ?></p>
                     <ul class="dm-check-list" id="dmLabBullets">
@@ -370,28 +369,27 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                             <li><?= e($bullet) ?></li>
                         <?php endforeach; ?>
                     </ul>
-                    <a href="#estimator" class="dm-btn dm-btn-primary">Configure Similar Platform</a>
+                    <a href="#contact" class="dm-btn dm-btn-primary">Discuss Your Idea</a>
                 </div>
             </div>
         </div>
 
-        <!-- Interactive 3D Particle Thread Canvas Band -->
         <div class="dm-particle-band">
             <canvas id="dmParticleCanvas" aria-hidden="true"></canvas>
             <div class="dm-container dm-particle-content">
-                <span class="dm-eyebrow-light">Engineered With Precision</span>
-                <h2>Every pixel, query, and interaction woven into one brand asset.</h2>
-                <p>Built on extensible PHP architecture so your digital flagship scales alongside every new product, page, and campaign you launch.</p>
+                <span class="dm-eyebrow-light"><?= e($deviceLab['particle_eyebrow']) ?></span>
+                <h2><?= e($deviceLab['particle_heading']) ?></h2>
+                <p><?= e($deviceLab['particle_desc']) ?></p>
                 <div class="dm-particle-actions">
-                    <a href="#contact" class="dm-btn dm-btn-primary dm-btn-lg">Start Your Build</a>
-                    <a href="#packages" class="dm-btn dm-btn-glass dm-btn-lg">Compare Packages</a>
+                    <a href="#contact" class="dm-btn dm-btn-primary dm-btn-lg">Get Started</a>
+                    <a href="page.php?slug=packages" class="dm-btn dm-btn-glass dm-btn-lg">View Our Packages</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- =======================================================================
-         BAND 6: TRANSPARENT PACKAGES & LIVE PHP ESTIMATOR (CRISP WHITE)
+         BAND 6: ALL 6 PACKAGES & PLANNING ESTIMATOR (CRISP WHITE)
     ======================================================================== -->
     <section class="dm-section dm-section-light dm-reveal" id="packages">
         <div class="dm-container">
@@ -409,9 +407,10 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                             <h3><?= e($tier['name']) ?></h3>
                             <div class="dm-price-figure">
                                 <strong><?= e($tier['price']) ?></strong>
-                                <span>/ <?= e($tier['unit']) ?></span>
+                                <span>&bull; <?= e($tier['unit']) ?></span>
                             </div>
                             <p><?= e($tier['summary']) ?></p>
+                            <div class="dm-possible-label"><?= e($tier['badge']) ?>:</div>
                         </div>
 
                         <ul class="dm-price-features">
@@ -423,19 +422,32 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                         <a href="#contact"
                            class="dm-btn <?= $tier['featured'] ? 'dm-btn-primary' : 'dm-btn-outline-dark' ?> dm-w-full dm-select-tier"
                            data-tier="<?= e($tier['name']) ?>">
-                            Select <?= e($tier['name']) ?>
+                            Request <?= e($tier['name']) ?>
                         </a>
                     </article>
                 <?php endforeach; ?>
             </div>
 
-            <!-- Interactive PHP Scope & Estimate Builder -->
+            <div class="dm-package-custom-callout">
+                <div>
+                    <span class="dm-eyebrow-teal">Need Something Different?</span>
+                    <h3>Let's Find the Right Package for You.</h3>
+                    <p>Not every project fits into a package. If you need a unique website, mobile application, business management system, or a combination of digital services, we can create a customized package based on your requirements. <strong>Your budget. Your goals. Our digital solutions.</strong></p>
+                    <p class="dm-package-disclaimer"><?= e($packages['disclaimer']) ?></p>
+                </div>
+                <div class="dm-package-callout-actions">
+                    <a href="#contact" class="dm-btn dm-btn-primary">Contact DIGIMADI Today</a>
+                    <a href="page.php?slug=packages" class="dm-btn dm-btn-outline-dark">Packages Overview</a>
+                </div>
+            </div>
+
+            <!-- Interactive Scope & Planning Estimator -->
             <div class="dm-estimator-box" id="estimator">
                 <div class="dm-estimator-head">
                     <div>
-                        <span class="dm-eyebrow-teal">Live PHP Scope Engine</span>
-                        <h3>Interactive Project Estimator</h3>
-                        <p>Adjust your deliverables below to compute an instant investment range in PHP.</p>
+                        <span class="dm-eyebrow-teal">Illustrative Scope Planner</span>
+                        <h3>Interactive Project Scope Estimator</h3>
+                        <p>Select your desired modules to outline your brief (final quotation, timelines, and features are confirmed directly by DIGIMADI).</p>
                     </div>
                     <div class="dm-currency-switch" role="group" aria-label="Estimate Currency">
                         <button type="button" class="dm-curr-btn is-active" data-currency="USD">USD $</button>
@@ -447,59 +459,59 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                 <form class="dm-estimator-grid" id="dmEstimatorForm">
                     <div class="dm-est-controls">
                         <div class="dm-est-field">
-                            <label>1. Core Platform Type</label>
+                            <label>1. Solution Category</label>
                             <div class="dm-chip-group" data-est-group="project_type">
-                                <button type="button" class="dm-chip is-active" data-value="brand-website">Corporate Website</button>
-                                <button type="button" class="dm-chip" data-value="web-platform">Web App / Portal</button>
-                                <button type="button" class="dm-chip" data-value="ecommerce">E-Commerce Flagship</button>
-                                <button type="button" class="dm-chip" data-value="mobile-suite">Web + Mobile Suite</button>
+                                <button type="button" class="dm-chip is-active" data-value="brand-website">Business / Corporate Website</button>
+                                <button type="button" class="dm-chip" data-value="web-platform">Custom Software / Portal</button>
+                                <button type="button" class="dm-chip" data-value="ecommerce">E-Commerce Store</button>
+                                <button type="button" class="dm-chip" data-value="mobile-suite">Mobile App / Full Suite</button>
                             </div>
                         </div>
 
                         <div class="dm-est-field">
-                            <label>2. Architecture Scale</label>
+                            <label>2. Estimated Scale</label>
                             <div class="dm-chip-group" data-est-group="pages_tier">
-                                <button type="button" class="dm-chip" data-value="compact">Compact (1–5 Pages)</button>
-                                <button type="button" class="dm-chip is-active" data-value="standard">Standard (6–15 Pages)</button>
-                                <button type="button" class="dm-chip" data-value="enterprise">Enterprise Multi-Module</button>
+                                <button type="button" class="dm-chip" data-value="compact">Starter (Up to 3 Pages)</button>
+                                <button type="button" class="dm-chip is-active" data-value="standard">Professional / Premium</button>
+                                <button type="button" class="dm-chip" data-value="enterprise">Custom Enterprise</button>
                             </div>
                         </div>
 
                         <div class="dm-est-field">
-                            <label>3. Specialized Modules (Optional)</label>
+                            <label>3. Additional Services</label>
                             <div class="dm-addon-grid">
-                                <label class="dm-addon-check"><input type="checkbox" name="features" value="motion_reel"><span>Custom Showreel Motion</span></label>
-                                <label class="dm-addon-check"><input type="checkbox" name="features" value="payments"><span>Payment Gateway Flow</span></label>
-                                <label class="dm-addon-check"><input type="checkbox" name="features" value="seo_pack"><span>Technical SEO Suite</span></label>
-                                <label class="dm-addon-check"><input type="checkbox" name="features" value="brand_media"><span>Custom Studio Visuals</span></label>
-                                <label class="dm-addon-check"><input type="checkbox" name="features" value="client_cms"><span>Admin &amp; Content Panel</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="motion_reel"><span>UI/UX &amp; Animations</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="payments"><span>Payment Integration</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="seo_pack"><span>Digital Marketing &amp; SEO</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="brand_media"><span>Branding &amp; Graphic Design</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="client_cms"><span>Database &amp; Automation</span></label>
                             </div>
                         </div>
 
                         <div class="dm-est-field">
-                            <label>4. Delivery Cadence</label>
+                            <label>4. Preferred Pace</label>
                             <div class="dm-chip-group" data-est-group="timeline">
                                 <button type="button" class="dm-chip is-active" data-value="standard">Standard Studio Pace</button>
-                                <button type="button" class="dm-chip" data-value="priority">Priority Fast-Track (+20%)</button>
+                                <button type="button" class="dm-chip" data-value="priority">Priority Fast-Track</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="dm-est-summary">
-                        <span class="dm-est-kicker">Estimated Investment</span>
+                        <span class="dm-est-kicker">Planning Estimate Range</span>
                         <div class="dm-est-price" id="dmEstPrice">$1,400 – $2,150</div>
                         <div class="dm-est-meta">
                             <div>
-                                <small>Scope Selected</small>
-                                <strong id="dmEstLabel">Corporate / Brand Website</strong>
+                                <small>Solution Type</small>
+                                <strong id="dmEstLabel">Business / Corporate Website</strong>
                             </div>
                             <div>
-                                <small>Estimated Timeline</small>
-                                <strong id="dmEstTimeline">2–3 weeks</strong>
+                                <small>Indicative Timeline</small>
+                                <strong id="dmEstTimeline">Confirmed on review</strong>
                             </div>
                         </div>
                         <button type="button" class="dm-btn dm-btn-primary dm-w-full" id="dmSaveEstimateBtn">
-                            Save Estimate &amp; Attach to Brief
+                            Attach Scope to Brief
                         </button>
                         <p class="dm-est-feedback" id="dmEstFeedback" aria-live="polite"></p>
                     </div>
@@ -509,21 +521,20 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
     </section>
 
     <!-- =======================================================================
-         BAND 7: TESTIMONIALS, FAQ, STUDIO CTA & PHP INQUIRY BRIEF (OBSIDIAN)
+         BAND 7: PERSPECTIVES, FAQ, STUDIO CTA & PHP INQUIRY BRIEF (OBSIDIAN)
     ======================================================================== -->
     <section class="dm-section dm-section-dark dm-reveal" id="perspectives">
         <div class="dm-container">
-            <!-- Testimonials Carousel -->
             <div class="dm-testimonial-block">
                 <div class="dm-test-head">
                     <div>
-                        <span class="dm-eyebrow-light">Client Perspectives</span>
-                        <h2 class="dm-heading-light">Trusted for clarity, craft, and measurable outcomes.</h2>
+                        <span class="dm-eyebrow-light">Our Commitment</span>
+                        <h2 class="dm-heading-light">Built with creativity, integrity, and lasting impact.</h2>
                     </div>
                     <div class="dm-test-controls">
                         <span class="dm-test-counter" id="dmTestCounter">01 / 03</span>
-                        <button type="button" class="dm-circle-btn" id="dmTestPrev" aria-label="Previous testimonial">&larr;</button>
-                        <button type="button" class="dm-circle-btn" id="dmTestNext" aria-label="Next testimonial">&rarr;</button>
+                        <button type="button" class="dm-circle-btn" id="dmTestPrev" aria-label="Previous perspective">&larr;</button>
+                        <button type="button" class="dm-circle-btn" id="dmTestNext" aria-label="Next perspective">&rarr;</button>
                     </div>
                 </div>
 
@@ -541,12 +552,11 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                 </div>
             </div>
 
-            <!-- FAQ Accordion -->
             <div class="dm-faq-block" id="faq">
                 <div class="dm-faq-intro">
                     <span class="dm-eyebrow-light">Common Questions</span>
-                    <h3>Answers before we kick off.</h3>
-                    <p>Everything you need to know about our PHP codebase, timelines, and expansion workflow.</p>
+                    <h3>How we work with you.</h3>
+                    <p>We take time to understand what you need before crafting digital solutions tailored to your goals.</p>
                 </div>
                 <div class="dm-faq-list">
                     <?php foreach ($faqs as $idx => $faq): ?>
@@ -563,46 +573,44 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                 </div>
             </div>
 
-            <!-- Architectural Agency CTA Banner -->
             <div class="dm-cta-banner" style="background-image: url('assets/images/cta-agency-hub.jpg');">
                 <div class="dm-cta-scrim"></div>
                 <div class="dm-cta-inner">
                     <div>
-                        <span class="dm-eyebrow-teal">DIGIMADI MEDIA Studio</span>
-                        <h2>Ready to launch a digital presence built to sell?</h2>
-                        <p>Share your vision below and we will respond with a concrete roadmap, architecture plan, and milestone timeline.</p>
+                        <span class="dm-eyebrow-teal">DIGIMADI – Building Tomorrow's Digital Possibilities Today</span>
+                        <h2>Ready to Build Something Amazing?</h2>
+                        <p>Your next big idea could be the beginning of something extraordinary. Let's work together to create something powerful, modern, and meaningful.</p>
                     </div>
-                    <a href="#contact" class="dm-btn dm-btn-primary dm-btn-lg">Start Discovery Brief</a>
+                    <a href="#contact" class="dm-btn dm-btn-primary dm-btn-lg">Get Started</a>
                 </div>
             </div>
 
-            <!-- PHP-Backed Discovery & Project Brief Form -->
             <div class="dm-contact-grid" id="contact">
                 <div class="dm-contact-info">
-                    <span class="dm-eyebrow-light">Start Your Digital Journey</span>
-                    <h2>Tell us what you are building.</h2>
-                    <p>Every brief goes directly into our structured PHP intake pipeline with instant reference tracking.</p>
+                    <span class="dm-eyebrow-light">Contact DIGIMADI</span>
+                    <h2>Let's discuss your idea.</h2>
+                    <p>Share your project requirements below to receive a suitable quotation tailored to your goals and budget.</p>
 
                     <div class="dm-process-steps">
                         <div class="dm-step-row">
                             <span>01</span>
                             <div>
-                                <strong>Submit Your Brief</strong>
-                                <small>Share your target audience, pages, or reference materials.</small>
+                                <strong>Tell Us About Your Idea</strong>
+                                <small>Whether it is a website, mobile app, e-commerce store, or custom system.</small>
                             </div>
                         </div>
                         <div class="dm-step-row">
                             <span>02</span>
                             <div>
-                                <strong>Architecture &amp; Scope</strong>
-                                <small>Receive a tailored PHP &amp; visual roadmap within 24 hours.</small>
+                                <strong>Custom Scope &amp; Quotation</strong>
+                                <small>DIGIMADI confirms deliverables, timeline, and a tailored quote for your budget.</small>
                             </div>
                         </div>
                         <div class="dm-step-row">
                             <span>03</span>
                             <div>
-                                <strong>Design, Build &amp; Launch</strong>
-                                <small>Iterative milestones, bespoke imagery, and clean production handover.</small>
+                                <strong>Design, Development &amp; Support</strong>
+                                <small>We bring creativity and technology together and support your growth after launch.</small>
                             </div>
                         </div>
                     </div>
@@ -628,38 +636,37 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                             <input type="tel" id="dmPhone" name="phone" placeholder="+234 ...">
                         </div>
                         <div class="dm-field">
-                            <label for="dmCompany">Brand / Company</label>
-                            <input type="text" id="dmCompany" name="company" placeholder="Company or project name">
+                            <label for="dmCompany">Brand / Organization</label>
+                            <input type="text" id="dmCompany" name="company" placeholder="Business or organization name">
                         </div>
                     </div>
 
                     <div class="dm-form-row-2">
                         <div class="dm-field">
-                            <label for="dmServiceType">What Do You Need? *</label>
+                            <label for="dmServiceType">Service Needed *</label>
                             <select id="dmServiceType" name="service_type" required>
-                                <option value="">Select capability...</option>
-                                <option value="Website Architecture">Website Architecture</option>
-                                <option value="Custom Web Application">Custom Web Application</option>
-                                <option value="Mobile App Engineering">Mobile App Engineering</option>
-                                <option value="E-Commerce Flagship">E-Commerce Flagship</option>
-                                <option value="Brand & Digital Media">Brand &amp; Digital Media</option>
+                                <option value="">Select service...</option>
+                                <?php foreach ($capabilities['items'] as $cap): ?>
+                                    <option value="<?= e($cap['title']) ?>"><?= e($cap['title']) ?></option>
+                                <?php endforeach; ?>
+                                <option value="Custom / Multiple Services">Custom / Multiple Services</option>
                             </select>
                         </div>
                         <div class="dm-field">
-                            <label for="dmBudgetTier">Target Budget Tier</label>
+                            <label for="dmBudgetTier">Preferred Package</label>
                             <select id="dmBudgetTier" name="budget_tier">
-                                <option value="">Select range...</option>
-                                <option value="Launch Foundation ($1,200)">Launch Foundation ($1,200)</option>
-                                <option value="Growth Flagship ($2,800)">Growth Flagship ($2,800)</option>
-                                <option value="Enterprise Platform ($5,500+)">Enterprise Platform ($5,500+)</option>
-                                <option value="Custom Estimate Attached">Custom Estimate</option>
+                                <option value="">Select package or quotation...</option>
+                                <?php foreach ($packages['tiers'] as $tier): ?>
+                                    <option value="<?= e($tier['name']) ?>"><?= e($tier['name']) ?></option>
+                                <?php endforeach; ?>
+                                <option value="Custom Estimate Attached">Custom Quotation / Estimate</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="dm-field">
                         <label for="dmMessage">Project Goals &amp; Details *</label>
-                        <textarea id="dmMessage" name="message" rows="4" placeholder="Describe your goals, key pages, timeline, or features you want to add..." required></textarea>
+                        <textarea id="dmMessage" name="message" rows="4" placeholder="Tell us about your business, ideas, required features, or questions..." required></textarea>
                     </div>
 
                     <button type="submit" class="dm-btn dm-btn-primary dm-btn-lg dm-w-full" id="dmContactSubmit">
