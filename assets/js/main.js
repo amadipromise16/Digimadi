@@ -482,6 +482,35 @@
     const estFeedbackEl = document.getElementById('dmEstFeedback');
     const saveEstBtn    = document.getElementById('dmSaveEstimateBtn');
 
+    const computeEstimateLocal = () => {
+        const bases = {
+            'brand-website': { label: 'Corporate / Brand Website', min: 1100, max: 1700, weeks: '2–3 weeks' },
+            'web-platform':  { label: 'Custom Web App / Portal', min: 2600, max: 4200, weeks: '4–6 weeks' },
+            'ecommerce':     { label: 'E-Commerce Flagship', min: 2200, max: 3600, weeks: '3–5 weeks' },
+            'mobile-suite':  { label: 'Web + Mobile App Suite', min: 4500, max: 7500, weeks: '6–10 weeks' },
+        };
+        const mults = { compact: 1.0, standard: 1.25, enterprise: 1.6 };
+        const addons = { motion_reel: 350, payments: 450, seo_pack: 400, brand_media: 550, client_cms: 500 };
+        const rates = { USD: { symbol: '$', rate: 1 }, NGN: { symbol: '₦', rate: 1550 }, GBP: { symbol: '£', rate: 0.79 } };
+        const base = bases[estState.project_type] || bases['brand-website'];
+        const mult = (mults[estState.pages_tier] || 1.25) * (estState.timeline === 'priority' ? 1.2 : 1.0);
+        const addTotal = estState.features.reduce((s, f) => s + (addons[f] || 0), 0);
+        const step = estState.currency === 'NGN' ? 10000 : 50;
+        const rate = rates[estState.currency] || rates.USD;
+        const usdMin = Math.round((base.min * mult + addTotal) / 50) * 50;
+        const usdMax = Math.round((base.max * mult + addTotal * 1.15) / 50) * 50;
+        const cMin = Math.round((usdMin * rate.rate) / step) * step;
+        const cMax = Math.round((usdMax * rate.rate) / step) * step;
+        return {
+            ok: true,
+            project_label: base.label,
+            timeline_est: estState.timeline === 'priority' ? `Accelerated Track (${base.weeks})` : base.weeks,
+            formatted: `${rate.symbol}${cMin.toLocaleString()} – ${rate.symbol}${cMax.toLocaleString()}`,
+            reference: 'PREVIEW',
+            isStaticPreview: true,
+        };
+    };
+
     const computeEstimate = async (persist = false) => {
         try {
             const res = await fetch('api/estimate.php', {
@@ -489,6 +518,7 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ ...estState, csrf_token: csrfToken, save_estimate: persist }),
             });
+            if (!res.ok) throw new Error('Static host');
             const data = await res.json();
             if (data && data.ok) {
                 if (estPriceEl) estPriceEl.textContent = data.formatted;
@@ -497,9 +527,11 @@
                 return data;
             }
         } catch {
-            if (estFeedbackEl) {
-                estFeedbackEl.textContent = 'Connect to a PHP server to calculate live estimates.';
-            }
+            const fallback = computeEstimateLocal();
+            if (estPriceEl) estPriceEl.textContent = fallback.formatted;
+            if (estLabelEl) estLabelEl.textContent = fallback.project_label;
+            if (estTimelineEl) estTimelineEl.textContent = fallback.timeline_est;
+            return fallback;
         }
         return null;
     };
@@ -656,7 +688,7 @@
                 }
             } catch {
                 if (contactFeedback) {
-                    contactFeedback.textContent = 'Unable to reach PHP backend. Run via PHP server to submit.';
+                    contactFeedback.textContent = 'Static preview mode (GitHub Pages does not run PHP). Use your XAMPP/PHP host to submit and save briefs.';
                     contactFeedback.classList.add('is-error');
                 }
             } finally {
@@ -688,7 +720,7 @@
                 if (newsStatus) newsStatus.textContent = data.message || '';
                 if (data.ok && emailInput) emailInput.value = '';
             } catch {
-                if (newsStatus) newsStatus.textContent = 'PHP server required to subscribe.';
+                if (newsStatus) newsStatus.textContent = 'Static preview mode — PHP server required to store subscribers.';
             }
         });
     }
