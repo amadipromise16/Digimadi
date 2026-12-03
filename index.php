@@ -389,7 +389,7 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
     </section>
 
     <!-- =======================================================================
-         BAND 6: ALL 6 PACKAGES & PLANNING ESTIMATOR (CRISP WHITE)
+         BAND 6: DIGIMADI PRICING & PACKAGES + LIVE ESTIMATOR (CRISP WHITE)
     ======================================================================== -->
     <section class="dm-section dm-section-light dm-reveal" id="packages">
         <div class="dm-container">
@@ -399,119 +399,69 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                 <p class="dm-sub-dark"><?= e($packages['subtitle']) ?></p>
             </div>
 
-            <div class="dm-pricing-grid">
-                <?php foreach ($packages['tiers'] as $tier): ?>
-                    <article class="dm-price-card <?= $tier['featured'] ? 'is-featured' : '' ?> dm-reveal-child">
-                        <div class="dm-price-head">
-                            <span class="dm-price-tag"><?= e($tier['tag']) ?></span>
-                            <h3><?= e($tier['name']) ?></h3>
-                            <div class="dm-price-figure">
-                                <strong><?= e($tier['price']) ?></strong>
-                                <span>&bull; <?= e($tier['unit']) ?></span>
-                            </div>
-                            <p><?= e($tier['summary']) ?></p>
-                            <div class="dm-possible-label"><?= e($tier['badge']) ?>:</div>
-                        </div>
+            <?php require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing_section.php'; ?>
 
-                        <ul class="dm-price-features">
-                            <?php foreach ($tier['features'] as $feat): ?>
-                                <li><?= e($feat) ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-
-                        <a href="#contact"
-                           class="dm-btn <?= $tier['featured'] ? 'dm-btn-primary' : 'dm-btn-outline-dark' ?> dm-w-full dm-select-tier"
-                           data-tier="<?= e($tier['name']) ?>">
-                            Request <?= e($tier['name']) ?>
-                        </a>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-
-            <div class="dm-package-custom-callout">
-                <div>
-                    <span class="dm-eyebrow-teal">Need Something Different?</span>
-                    <h3>Let's Find the Right Package for You.</h3>
-                    <p>Not every project fits into a package. If you need a unique website, mobile application, business management system, or a combination of digital services, we can create a customized package based on your requirements. <strong>Your budget. Your goals. Our digital solutions.</strong></p>
-                    <p class="dm-package-disclaimer"><?= e($packages['disclaimer']) ?></p>
-                </div>
-                <div class="dm-package-callout-actions">
-                    <a href="#contact" class="dm-btn dm-btn-primary">Contact DIGIMADI Today</a>
-                    <a href="page.php?slug=packages" class="dm-btn dm-btn-outline-dark">Packages Overview</a>
-                </div>
-            </div>
-
-            <!-- Interactive Scope & Planning Estimator -->
+            <!-- Interactive Scope & Cost Estimator -->
             <div class="dm-estimator-box" id="estimator">
                 <div class="dm-estimator-head">
                     <div>
-                        <span class="dm-eyebrow-teal">Illustrative Scope Planner</span>
-                        <h3>Interactive Project Scope Estimator</h3>
-                        <p>Select your desired modules to outline your brief (final quotation, timelines, and features are confirmed directly by DIGIMADI).</p>
+                        <span class="dm-eyebrow-teal">Live PHP Price Calculator</span>
+                        <h3>Estimate Your DIGIMADI Project</h3>
+                        <p>Select a base package and any additional website services to calculate your estimated total and 60% initial deposit.</p>
                     </div>
                     <div class="dm-currency-switch" role="group" aria-label="Estimate Currency">
-                        <button type="button" class="dm-curr-btn is-active" data-currency="USD">USD $</button>
-                        <button type="button" class="dm-curr-btn" data-currency="NGN">NGN ₦</button>
-                        <button type="button" class="dm-curr-btn" data-currency="GBP">GBP £</button>
+                        <button type="button" class="dm-curr-btn is-active" data-currency="NGN">NGN ₦</button>
+                        <button type="button" class="dm-curr-btn" data-currency="USD">USD $</button>
                     </div>
                 </div>
 
                 <form class="dm-estimator-grid" id="dmEstimatorForm">
                     <div class="dm-est-controls">
                         <div class="dm-est-field">
-                            <label>1. Solution Category</label>
+                            <label>1. Base Package or Solution</label>
                             <div class="dm-chip-group" data-est-group="project_type">
-                                <button type="button" class="dm-chip is-active" data-value="brand-website">Business / Corporate Website</button>
-                                <button type="button" class="dm-chip" data-value="web-platform">Custom Software / Portal</button>
-                                <button type="button" class="dm-chip" data-value="ecommerce">E-Commerce Store</button>
-                                <button type="button" class="dm-chip" data-value="mobile-suite">Mobile App / Full Suite</button>
+                                <button type="button" class="dm-chip" data-value="basic-website">01. Basic (₦200k)</button>
+                                <button type="button" class="dm-chip is-active" data-value="business-website">02. Business (₦300k)</button>
+                                <button type="button" class="dm-chip" data-value="professional-website">03. Professional (₦450k)</button>
+                                <button type="button" class="dm-chip" data-value="enterprise-website">04. Premium Ent. (₦750k)</button>
+                                <button type="button" class="dm-chip" data-value="custom-solution">05. Custom (₦1.2M+)</button>
+                                <button type="button" class="dm-chip" data-value="android-app">Android App (₦500k)</button>
+                                <button type="button" class="dm-chip" data-value="mobile-app-pro">Pro Mobile App (₦900k)</button>
+                                <button type="button" class="dm-chip" data-value="custom-software">Software System (₦700k+)</button>
                             </div>
                         </div>
 
                         <div class="dm-est-field">
-                            <label>2. Estimated Scale</label>
-                            <div class="dm-chip-group" data-est-group="pages_tier">
-                                <button type="button" class="dm-chip" data-value="compact">Starter (Up to 3 Pages)</button>
-                                <button type="button" class="dm-chip is-active" data-value="standard">Professional / Premium</button>
-                                <button type="button" class="dm-chip" data-value="enterprise">Custom Enterprise</button>
-                            </div>
-                        </div>
-
-                        <div class="dm-est-field">
-                            <label>3. Additional Services</label>
+                            <label>2. Additional Website Services (Optional)</label>
                             <div class="dm-addon-grid">
-                                <label class="dm-addon-check"><input type="checkbox" name="features" value="motion_reel"><span>UI/UX &amp; Animations</span></label>
-                                <label class="dm-addon-check"><input type="checkbox" name="features" value="payments"><span>Payment Integration</span></label>
-                                <label class="dm-addon-check"><input type="checkbox" name="features" value="seo_pack"><span>Digital Marketing &amp; SEO</span></label>
-                                <label class="dm-addon-check"><input type="checkbox" name="features" value="brand_media"><span>Branding &amp; Graphic Design</span></label>
-                                <label class="dm-addon-check"><input type="checkbox" name="features" value="client_cms"><span>Database &amp; Automation</span></label>
-                            </div>
-                        </div>
-
-                        <div class="dm-est-field">
-                            <label>4. Preferred Pace</label>
-                            <div class="dm-chip-group" data-est-group="timeline">
-                                <button type="button" class="dm-chip is-active" data-value="standard">Standard Studio Pace</button>
-                                <button type="button" class="dm-chip" data-value="priority">Priority Fast-Track</button>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="extra_page"><span>Extra Page (+₦20,000 / $13)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="logo_design"><span>Logo Design (+₦35,000 / $23)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="speed_opt"><span>Speed Opt. (+₦40,000 / $27)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="content_copy"><span>Content Writing (+₦40,000+ / $27+)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="seo_services"><span>SEO Services (+₦60,000+ / $40+)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="redesign"><span>Website Redesign (+₦100,000+ / $67+)</span></label>
+                                <label class="dm-addon-check"><input type="checkbox" name="features" value="maintenance"><span>Maintenance 1st Mo (+₦30,000 / $20)</span></label>
                             </div>
                         </div>
                     </div>
 
                     <div class="dm-est-summary">
-                        <span class="dm-est-kicker">Planning Estimate Range</span>
-                        <div class="dm-est-price" id="dmEstPrice">$1,400 – $2,150</div>
+                        <span class="dm-est-kicker">Estimated Package Total</span>
+                        <div class="dm-est-price" id="dmEstPrice">₦300,000</div>
+                        <div class="dm-est-secondary" id="dmEstSecondary">$200 USD</div>
                         <div class="dm-est-meta">
                             <div>
-                                <small>Solution Type</small>
-                                <strong id="dmEstLabel">Business / Corporate Website</strong>
+                                <small>Selected Solution</small>
+                                <strong id="dmEstLabel">02. Business Website (5–7 Pages)</strong>
                             </div>
                             <div>
-                                <small>Indicative Timeline</small>
-                                <strong id="dmEstTimeline">Confirmed on review</strong>
+                                <small>Included Support</small>
+                                <strong id="dmEstTimeline">30 days support</strong>
                             </div>
                         </div>
+                        <div class="dm-est-deposit" id="dmEstDeposit">60% deposit: ₦180,000</div>
                         <button type="button" class="dm-btn dm-btn-primary dm-w-full" id="dmSaveEstimateBtn">
-                            Attach Scope to Brief
+                            Attach Estimate to Brief
                         </button>
                         <p class="dm-est-feedback" id="dmEstFeedback" aria-live="polite"></p>
                     </div>
@@ -655,10 +605,14 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                         <div class="dm-field">
                             <label for="dmBudgetTier">Preferred Package</label>
                             <select id="dmBudgetTier" name="budget_tier">
-                                <option value="">Select package or quotation...</option>
+                                <option value="">Select package...</option>
                                 <?php foreach ($packages['tiers'] as $tier): ?>
-                                    <option value="<?= e($tier['name']) ?>"><?= e($tier['name']) ?></option>
+                                    <option value="<?= e($tier['num'] . '. ' . $tier['name'] . ' (' . $tier['price_ngn'] . ')') ?>">
+                                        <?= e($tier['num'] . '. ' . $tier['name'] . ' — ' . $tier['price_ngn'] . ' (' . $tier['price_usd'] . ')') ?>
+                                    </option>
                                 <?php endforeach; ?>
+                                <option value="Mobile App Package (from ₦500,000)">Mobile App Package (from ₦500,000 / $333)</option>
+                                <option value="Custom Software / Management System (from ₦450,000)">Custom Software / System (from ₦450,000 / $300)</option>
                                 <option value="Custom Estimate Attached">Custom Quotation / Estimate</option>
                             </select>
                         </div>

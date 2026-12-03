@@ -145,6 +145,6 @@ declare(strict_types=1);
     </div>
 </div>
 
-<script src="assets/js/main.js?v=1.1.0"></script>
+<script src="assets/js/main.js?v=1.2.0"></script>
 </body>
 </html>

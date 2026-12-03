@@ -180,63 +180,24 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
 <?php elseif ($slug === 'packages'): ?>
 
     <!-- =======================================================================
-         OUR PACKAGES — ALL 6 PACKAGES + CUSTOM QUOTATION CALLOUT
+         OUR PACKAGES — OFFICIAL PRICING, TABLES & PAYMENT TERMS
     ======================================================================== -->
     <section class="dm-section dm-section-dark dm-subpage-hero">
         <div class="dm-container">
             <span class="dm-eyebrow-light"><?= e($packages['eyebrow']) ?></span>
             <h1 class="dm-hero-title"><?= e($packages['heading']) ?></h1>
-            <p class="dm-hero-subtitle"><?= e($packages['subtitle']) ?></p>
-            <p class="dm-hero-sub-note">Whether you are an individual looking to create a personal website, a startup building its first online presence, or an established business looking for advanced digital solutions, we have options to help you get started.</p>
+            <p class="dm-hero-subtitle">At DIGIMADI, we offer premium digital solutions designed to meet the needs of businesses, entrepreneurs, startups, and organizations. Our pricing is structured to provide flexibility, quality, and value for every project.</p>
+            <p class="dm-hero-sub-note">Whether you need a professional business website, a fully customized corporate platform, a mobile application, or advanced business software, we have solutions to help bring your vision to life.</p>
             <div class="dm-hero-cta-row">
-                <a href="index.php#contact" class="dm-btn dm-btn-primary dm-btn-lg">Request Quotation</a>
-                <a href="index.php#estimator" class="dm-btn dm-btn-glass dm-btn-lg">Open Scope Estimator</a>
+                <a href="index.php#contact" class="dm-btn dm-btn-primary dm-btn-lg">Start Your Project</a>
+                <a href="index.php#estimator" class="dm-btn dm-btn-glass dm-btn-lg">Open Price Calculator</a>
             </div>
         </div>
     </section>
 
     <section class="dm-section dm-section-light dm-reveal">
         <div class="dm-container">
-            <div class="dm-pricing-grid">
-                <?php foreach ($packages['tiers'] as $tier): ?>
-                    <article class="dm-price-card <?= $tier['featured'] ? 'is-featured' : '' ?> dm-reveal-child">
-                        <div class="dm-price-head">
-                            <span class="dm-price-tag"><?= e($tier['tag']) ?></span>
-                            <h3><?= e($tier['name']) ?></h3>
-                            <div class="dm-price-figure">
-                                <strong><?= e($tier['price']) ?></strong>
-                                <span>&bull; <?= e($tier['unit']) ?></span>
-                            </div>
-                            <p><?= e($tier['summary']) ?></p>
-                            <div class="dm-possible-label"><?= e($tier['badge']) ?>:</div>
-                        </div>
-
-                        <ul class="dm-price-features">
-                            <?php foreach ($tier['features'] as $feat): ?>
-                                <li><?= e($feat) ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-
-                        <a href="index.php#contact"
-                           class="dm-btn <?= $tier['featured'] ? 'dm-btn-primary' : 'dm-btn-outline-dark' ?> dm-w-full">
-                            Request <?= e($tier['name']) ?>
-                        </a>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-
-            <div class="dm-package-custom-callout">
-                <div>
-                    <span class="dm-eyebrow-teal">Need Something Different?</span>
-                    <h3>Let's Find the Right Package for You.</h3>
-                    <p>Contact DIGIMADI today to discuss your project, understand your requirements, and receive a suitable quotation. <strong>Your budget. Your goals. Our digital solutions.</strong></p>
-                    <p class="dm-package-disclaimer"><?= e($packages['disclaimer']) ?></p>
-                </div>
-                <div class="dm-package-callout-actions">
-                    <a href="index.php#contact" class="dm-btn dm-btn-primary">Contact DIGIMADI</a>
-                    <a href="index.php#estimator" class="dm-btn dm-btn-outline-dark">Scope Planner</a>
-                </div>
-            </div>
+            <?php require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'pricing_section.php'; ?>
         </div>
     </section>
 

@@ -3143,6 +3143,238 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
+   PRICING GRID (5 PACKAGES), DUAL TABLES & PAYMENT TERMS
+   ========================================================================== */
+.dm-pricing-top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-alabaster);
+    border: 1px solid var(--border-light);
+    margin-bottom: 28px;
+}
+
+.dm-pricing-flex-note {
+    font-size: 0.94rem;
+    color: var(--text-dark-muted);
+}
+
+.dm-pricing-flex-note strong {
+    color: var(--text-dark);
+    margin-right: 6px;
+}
+
+.dm-pkg-curr-btn {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-dark-muted);
+    cursor: pointer;
+}
+
+.dm-pkg-curr-btn.is-active {
+    background: var(--bg-obsidian);
+    color: var(--teal);
+}
+
+.dm-pricing-grid-5 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.dm-price-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.dm-price-num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+}
+
+.dm-price-card.is-featured .dm-price-num {
+    color: var(--teal);
+}
+
+.dm-price-top-row .dm-price-tag {
+    margin-bottom: 0;
+}
+
+.dm-price-figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.dm-price-alt {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(0, 102, 255, 0.09);
+    color: var(--cobalt);
+}
+
+.dm-price-card.is-featured .dm-price-alt {
+    background: rgba(0, 212, 180, 0.16);
+    color: var(--teal);
+}
+
+.dm-tables-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.dm-table-card {
+    background: var(--bg-alabaster);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    overflow-x: auto;
+}
+
+.dm-table-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    margin: 0 0 16px;
+}
+
+.dm-price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.dm-price-table th,
+.dm-price-table td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.dm-price-table th {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dark-muted);
+}
+
+.dm-price-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dm-price-table td strong {
+    font-family: var(--font-display);
+    color: var(--text-dark);
+}
+
+.dm-terms-custom-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 24px;
+    margin-bottom: 44px;
+}
+
+.dm-terms-card,
+.dm-custom-card {
+    border-radius: var(--radius-xl);
+    padding: 32px;
+}
+
+.dm-terms-card {
+    background: var(--bg-alabaster);
+    border: 1px solid var(--border-light);
+}
+
+.dm-terms-card h3,
+.dm-custom-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    margin: 0 0 14px;
+}
+
+.dm-terms-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dm-terms-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 0.94rem;
+    color: var(--text-dark-muted);
+}
+
+.dm-terms-list li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    color: var(--cobalt);
+    font-weight: 800;
+}
+
+.dm-custom-card {
+    background: var(--bg-obsidian);
+    color: var(--text-light);
+    border: 1px solid rgba(0, 212, 180, 0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.dm-custom-card p {
+    color: var(--text-light-muted);
+    margin: 0 0 12px;
+}
+
+.dm-custom-tagline {
+    color: var(--teal) !important;
+    font-family: var(--font-display);
+    font-weight: 700;
+    margin-bottom: 22px !important;
+}
+
+.dm-est-secondary {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--teal);
+    margin: -10px 0 16px;
+}
+
+.dm-est-deposit {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: #CBD5E1;
+    margin-bottom: 16px;
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -3165,13 +3397,16 @@ button, input, select, textarea {
     .dm-story-layout,
     .dm-mv-grid,
     .dm-diff-grid,
-    .dm-service-detail-card {
+    .dm-service-detail-card,
+    .dm-tables-grid,
+    .dm-terms-custom-grid {
         grid-template-columns: 1fr;
     }
 
     .dm-metric-grid,
     .dm-portfolio-grid,
     .dm-pricing-grid,
+    .dm-pricing-grid-5,
     .dm-values-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -3193,6 +3428,7 @@ button, input, select, textarea {
     .dm-metric-grid,
     .dm-portfolio-grid,
     .dm-pricing-grid,
+    .dm-pricing-grid-5,
     .dm-values-grid,
     .dm-subpage-lead-grid,
     .dm-svc-bullets,

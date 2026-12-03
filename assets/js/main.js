@@ -466,49 +466,95 @@
     }
 
     // =========================================================================
-    // 9. INTERACTIVE PHP PROJECT SCOPE ESTIMATOR
+    // 9. PACKAGE CURRENCY TOGGLE & LIVE DIGIMADI PROJECT ESTIMATOR
     // =========================================================================
+    const pkgCurrBtns = document.querySelectorAll('.dm-pkg-curr-btn');
+    pkgCurrBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const curr = btn.getAttribute('data-pkg-curr') || 'NGN';
+            pkgCurrBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+            document.querySelectorAll('.dm-price-figure').forEach((fig) => {
+                const ngn = fig.getAttribute('data-ngn') || '';
+                const usd = fig.getAttribute('data-usd') || '';
+                const mainEl = fig.querySelector('.dm-price-main');
+                const altEl  = fig.querySelector('.dm-price-alt');
+                if (curr === 'USD') {
+                    if (mainEl) mainEl.textContent = usd;
+                    if (altEl) altEl.textContent = ngn;
+                } else {
+                    if (mainEl) mainEl.textContent = ngn;
+                    if (altEl) altEl.textContent = usd;
+                }
+            });
+        });
+    });
+
     const estState = {
-        project_type: 'brand-website',
-        pages_tier: 'standard',
-        timeline: 'standard',
-        currency: 'USD',
+        project_type: 'business-website',
+        currency: 'NGN',
         features: [],
     };
 
-    const estPriceEl    = document.getElementById('dmEstPrice');
-    const estLabelEl    = document.getElementById('dmEstLabel');
-    const estTimelineEl = document.getElementById('dmEstTimeline');
-    const estFeedbackEl = document.getElementById('dmEstFeedback');
-    const saveEstBtn    = document.getElementById('dmSaveEstimateBtn');
+    const estPriceEl     = document.getElementById('dmEstPrice');
+    const estSecondaryEl = document.getElementById('dmEstSecondary');
+    const estLabelEl     = document.getElementById('dmEstLabel');
+    const estTimelineEl  = document.getElementById('dmEstTimeline');
+    const estDepositEl   = document.getElementById('dmEstDeposit');
+    const estFeedbackEl  = document.getElementById('dmEstFeedback');
+    const saveEstBtn     = document.getElementById('dmSaveEstimateBtn');
 
     const computeEstimateLocal = () => {
         const bases = {
-            'brand-website': { label: 'Corporate / Brand Website', min: 1100, max: 1700, weeks: '2–3 weeks' },
-            'web-platform':  { label: 'Custom Web App / Portal', min: 2600, max: 4200, weeks: '4–6 weeks' },
-            'ecommerce':     { label: 'E-Commerce Flagship', min: 2200, max: 3600, weeks: '3–5 weeks' },
-            'mobile-suite':  { label: 'Web + Mobile App Suite', min: 4500, max: 7500, weeks: '6–10 weeks' },
+            'basic-website':        { label: '01. Basic Website (1–4 Pages)', ngn: 200000, usd: 133, support: '14 days support', plus: false },
+            'business-website':     { label: '02. Business Website (5–7 Pages)', ngn: 300000, usd: 200, support: '30 days support', plus: false },
+            'professional-website': { label: '03. Professional Website (8–12 Pages)', ngn: 450000, usd: 300, support: '45 days support', plus: false },
+            'enterprise-website':   { label: '04. Premium Enterprise Website (13–20 Pages)', ngn: 750000, usd: 500, support: '60 days support', plus: false },
+            'custom-solution':      { label: '05. Enterprise Custom Solution (20+ / Custom)', ngn: 1200000, usd: 800, support: 'Dedicated agreement', plus: true },
+            'android-app':          { label: 'Android Application', ngn: 500000, usd: 333, support: 'Testing & deployment', plus: false },
+            'mobile-app-pro':       { label: 'Professional Mobile App', ngn: 900000, usd: 600, support: 'Cross-platform & auth', plus: false },
+            'custom-software':      { label: 'Custom Business Software / Management System', ngn: 700000, usd: 467, support: 'Custom scoped delivery', plus: true },
         };
-        const mults = { compact: 1.0, standard: 1.25, enterprise: 1.6 };
-        const addons = { motion_reel: 350, payments: 450, seo_pack: 400, brand_media: 550, client_cms: 500 };
-        const rates = { USD: { symbol: '$', rate: 1 }, NGN: { symbol: '₦', rate: 1550 }, GBP: { symbol: '£', rate: 0.79 } };
-        const base = bases[estState.project_type] || bases['brand-website'];
-        const mult = (mults[estState.pages_tier] || 1.25) * (estState.timeline === 'priority' ? 1.2 : 1.0);
-        const addTotal = estState.features.reduce((s, f) => s + (addons[f] || 0), 0);
-        const step = estState.currency === 'NGN' ? 10000 : 50;
-        const rate = rates[estState.currency] || rates.USD;
-        const usdMin = Math.round((base.min * mult + addTotal) / 50) * 50;
-        const usdMax = Math.round((base.max * mult + addTotal * 1.15) / 50) * 50;
-        const cMin = Math.round((usdMin * rate.rate) / step) * step;
-        const cMax = Math.round((usdMax * rate.rate) / step) * step;
+        const addons = {
+            extra_page:   { ngn: 20000,  usd: 13 },
+            logo_design:  { ngn: 35000,  usd: 23 },
+            speed_opt:    { ngn: 40000,  usd: 27 },
+            content_copy: { ngn: 40000,  usd: 27 },
+            seo_services: { ngn: 60000,  usd: 40 },
+            redesign:     { ngn: 100000, usd: 67 },
+            maintenance:  { ngn: 30000,  usd: 20 },
+        };
+        const base = bases[estState.project_type] || bases['business-website'];
+        let totalNgn = base.ngn;
+        let totalUsd = base.usd;
+        estState.features.forEach((f) => {
+            if (addons[f]) {
+                totalNgn += addons[f].ngn;
+                totalUsd += addons[f].usd;
+            }
+        });
+        const suffix = base.plus ? '+' : '';
+        const fmtNgn = `₦${totalNgn.toLocaleString()}${suffix}`;
+        const fmtUsd = `$${totalUsd.toLocaleString()}${suffix} USD`;
+        const isUsd = estState.currency === 'USD';
+        const depositVal = isUsd ? `$${Math.round(totalUsd * 0.6).toLocaleString()}` : `₦${Math.round(totalNgn * 0.6).toLocaleString()}`;
         return {
             ok: true,
             project_label: base.label,
-            timeline_est: estState.timeline === 'priority' ? `Accelerated Track (${base.weeks})` : base.weeks,
-            formatted: `${rate.symbol}${cMin.toLocaleString()} – ${rate.symbol}${cMax.toLocaleString()}`,
+            timeline_est: base.support,
+            formatted: isUsd ? fmtUsd : fmtNgn,
+            secondary: isUsd ? fmtNgn : fmtUsd,
+            deposit_note: `60% deposit: ${depositVal}`,
             reference: 'PREVIEW',
-            isStaticPreview: true,
         };
+    };
+
+    const applyEstimateUI = (data) => {
+        if (!data) return;
+        if (estPriceEl) estPriceEl.textContent = data.formatted || '';
+        if (estSecondaryEl) estSecondaryEl.textContent = data.secondary || '';
+        if (estLabelEl) estLabelEl.textContent = data.project_label || '';
+        if (estTimelineEl) estTimelineEl.textContent = data.timeline_est || '';
+        if (estDepositEl) estDepositEl.textContent = data.deposit_note || '';
     };
 
     const computeEstimate = async (persist = false) => {
@@ -521,16 +567,12 @@
             if (!res.ok) throw new Error('Static host');
             const data = await res.json();
             if (data && data.ok) {
-                if (estPriceEl) estPriceEl.textContent = data.formatted;
-                if (estLabelEl) estLabelEl.textContent = data.project_label;
-                if (estTimelineEl) estTimelineEl.textContent = data.timeline_est;
+                applyEstimateUI(data);
                 return data;
             }
         } catch {
             const fallback = computeEstimateLocal();
-            if (estPriceEl) estPriceEl.textContent = fallback.formatted;
-            if (estLabelEl) estLabelEl.textContent = fallback.project_label;
-            if (estTimelineEl) estTimelineEl.textContent = fallback.timeline_est;
+            applyEstimateUI(fallback);
             return fallback;
         }
         return null;
@@ -579,8 +621,8 @@
                 const msgField     = document.getElementById('dmMessage');
                 if (budgetSelect) budgetSelect.value = 'Custom Estimate Attached';
                 if (msgField) {
-                    const addonTxt = estState.features.length ? estState.features.join(', ') : 'Core modules only';
-                    msgField.value = `Estimate Reference: ${data.reference || 'Draft'}\nPlatform: ${data.project_label} (${estState.pages_tier})\nEstimated Investment: ${data.formatted}\nAdd-ons: ${addonTxt}\n\nAdditional goals: `;
+                    const addonTxt = estState.features.length ? estState.features.join(', ') : 'None selected';
+                    msgField.value = `Estimate Reference: ${data.reference || 'Draft'}\nPackage: ${data.project_label}\nEstimated Total: ${data.formatted} (${data.secondary || ''})\n${data.deposit_note || ''}\nAdditional Services: ${addonTxt}\n\nProject details: `;
                 }
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
             }

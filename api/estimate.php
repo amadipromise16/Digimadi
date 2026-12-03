@@ -1,6 +1,6 @@
 <?php
 /**
- * DIGIMADI MEDIA — Interactive Project Scope & Cost Estimator Endpoint
+ * DIGIMADI — Interactive Scope & Price Estimator Endpoint (NGN / USD)
  */
 
 declare(strict_types=1);
@@ -22,87 +22,71 @@ if (!verify_csrf($payload['csrf_token'] ?? null)) {
     json_response(['ok' => false, 'message' => 'Invalid security token. Please reload the page.'], 403);
 }
 
+// Official DIGIMADI base packages in NGN & USD
 $projectBases = [
-    'brand-website' => ['label' => 'Corporate / Brand Website', 'min' => 1100, 'max' => 1700, 'weeks' => '2–3 weeks'],
-    'web-platform'  => ['label' => 'Custom Web App / Portal', 'min' => 2600, 'max' => 4200, 'weeks' => '4–6 weeks'],
-    'ecommerce'     => ['label' => 'E-Commerce Flagship', 'min' => 2200, 'max' => 3600, 'weeks' => '3–5 weeks'],
-    'mobile-suite'  => ['label' => 'Web + Mobile App Suite', 'min' => 4500, 'max' => 7500, 'weeks' => '6–10 weeks'],
+    'basic-website'        => ['label' => '01. Basic Website (1–4 Pages)', 'ngn' => 200000, 'usd' => 133, 'support' => '14 days support', 'plus' => false],
+    'business-website'     => ['label' => '02. Business Website (5–7 Pages)', 'ngn' => 300000, 'usd' => 200, 'support' => '30 days support', 'plus' => false],
+    'professional-website' => ['label' => '03. Professional Website (8–12 Pages)', 'ngn' => 450000, 'usd' => 300, 'support' => '45 days support', 'plus' => false],
+    'enterprise-website'   => ['label' => '04. Premium Enterprise Website (13–20 Pages)', 'ngn' => 750000, 'usd' => 500, 'support' => '60 days support', 'plus' => false],
+    'custom-solution'      => ['label' => '05. Enterprise Custom Solution (20+ / Custom)', 'ngn' => 1200000, 'usd' => 800, 'support' => 'Dedicated agreement', 'plus' => true],
+    'android-app'          => ['label' => 'Android Application', 'ngn' => 500000, 'usd' => 333, 'support' => 'Testing & deployment', 'plus' => false],
+    'mobile-app-pro'       => ['label' => 'Professional Mobile App', 'ngn' => 900000, 'usd' => 600, 'support' => 'Cross-platform & auth', 'plus' => false],
+    'custom-software'      => ['label' => 'Custom Business Software / Management System', 'ngn' => 700000, 'usd' => 467, 'support' => 'Custom scoped delivery', 'plus' => true],
 ];
 
-$scopeMultipliers = [
-    'compact'    => 1.0,
-    'standard'   => 1.25,
-    'enterprise' => 1.6,
-];
-
+// Official Additional Website Services in NGN & USD
 $addonPrices = [
-    'motion_reel'  => 350,
-    'payments'     => 450,
-    'seo_pack'     => 400,
-    'brand_media'  => 550,
-    'client_cms'   => 500,
+    'extra_page'   => ['ngn' => 20000,  'usd' => 13],
+    'logo_design'  => ['ngn' => 35000,  'usd' => 23],
+    'speed_opt'    => ['ngn' => 40000,  'usd' => 27],
+    'content_copy' => ['ngn' => 40000,  'usd' => 27],
+    'seo_services' => ['ngn' => 60000,  'usd' => 40],
+    'redesign'     => ['ngn' => 100000, 'usd' => 67],
+    'maintenance'  => ['ngn' => 30000,  'usd' => 20],
 ];
 
-$timelineFactors = [
-    'standard' => 1.0,
-    'priority' => 1.2,
-];
-
-$currencyRates = [
-    'USD' => ['symbol' => '$', 'rate' => 1],
-    'NGN' => ['symbol' => '₦', 'rate' => 1550],
-    'GBP' => ['symbol' => '£', 'rate' => 0.79],
-];
-
-$projectType = (string) ($payload['project_type'] ?? 'brand-website');
-$pagesTier   = (string) ($payload['pages_tier'] ?? 'standard');
-$timeline    = (string) ($payload['timeline'] ?? 'standard');
-$currency    = strtoupper((string) ($payload['currency'] ?? 'USD'));
+$projectType = (string) ($payload['project_type'] ?? 'business-website');
+$currency    = strtoupper((string) ($payload['currency'] ?? 'NGN'));
 $features    = is_array($payload['features'] ?? null) ? $payload['features'] : [];
 $persist     = !empty($payload['save_estimate']);
 
 if (!isset($projectBases[$projectType])) {
-    $projectType = 'brand-website';
+    $projectType = 'business-website';
 }
-if (!isset($scopeMultipliers[$pagesTier])) {
-    $pagesTier = 'standard';
-}
-if (!isset($timelineFactors[$timeline])) {
-    $timeline = 'standard';
-}
-if (!isset($currencyRates[$currency])) {
-    $currency = 'USD';
+if (!in_array($currency, ['NGN', 'USD'], true)) {
+    $currency = 'NGN';
 }
 
 $base = $projectBases[$projectType];
-$mult = $scopeMultipliers[$pagesTier] * $timelineFactors[$timeline];
-
-$addonsTotal = 0;
+$totalNgn = $base['ngn'];
+$totalUsd = $base['usd'];
 $cleanFeatures = [];
+
 foreach ($features as $feat) {
     $key = (string) $feat;
     if (isset($addonPrices[$key])) {
-        $addonsTotal += $addonPrices[$key];
+        $totalNgn += $addonPrices[$key]['ngn'];
+        $totalUsd += $addonPrices[$key]['usd'];
         $cleanFeatures[] = $key;
     }
 }
 
-$usdMin = (int) round(($base['min'] * $mult + $addonsTotal) / 50) * 50;
-$usdMax = (int) round(($base['max'] * $mult + $addonsTotal * 1.15) / 50) * 50;
+$plusSuffix = $base['plus'] ? '+' : '';
+$formattedNgn = '₦' . number_format($totalNgn) . $plusSuffix;
+$formattedUsd = '$' . number_format($totalUsd) . $plusSuffix . ' USD';
 
-$rateInfo = $currencyRates[$currency];
-$convertedMin = (int) round(($usdMin * $rateInfo['rate']) / ($currency === 'NGN' ? 10000 : 50)) * ($currency === 'NGN' ? 10000 : 50);
-$convertedMax = (int) round(($usdMax * $rateInfo['rate']) / ($currency === 'NGN' ? 10000 : 50)) * ($currency === 'NGN' ? 10000 : 50);
+$primaryFormatted   = $currency === 'USD' ? $formattedUsd : $formattedNgn;
+$secondaryFormatted = $currency === 'USD' ? $formattedNgn : $formattedUsd;
 
 $reference = null;
 if ($persist) {
     $reference = save_estimate([
         'project_type'  => $projectType,
-        'pages_tier'    => $pagesTier,
+        'pages_tier'    => $base['support'],
         'features'      => $cleanFeatures,
-        'timeline'      => $timeline,
-        'estimated_min' => $convertedMin,
-        'estimated_max' => $convertedMax,
+        'timeline'      => '60% deposit / 40% balance',
+        'estimated_min' => $currency === 'USD' ? $totalUsd : $totalNgn,
+        'estimated_max' => $currency === 'USD' ? $totalUsd : $totalNgn,
         'currency'      => $currency,
     ]);
 }
@@ -110,11 +94,10 @@ if ($persist) {
 json_response([
     'ok'            => true,
     'project_label' => $base['label'],
-    'timeline_est'  => $timeline === 'priority' ? 'Accelerated Track (' . $base['weeks'] . ')' : $base['weeks'],
+    'timeline_est'  => $base['support'],
     'currency'      => $currency,
-    'symbol'        => $rateInfo['symbol'],
-    'min'           => $convertedMin,
-    'max'           => $convertedMax,
-    'formatted'     => $rateInfo['symbol'] . number_format($convertedMin) . ' – ' . $rateInfo['symbol'] . number_format($convertedMax),
+    'formatted'     => $primaryFormatted,
+    'secondary'     => $secondaryFormatted,
+    'deposit_note'  => '60% deposit: ' . ($currency === 'USD' ? '$' . number_format((int) round($totalUsd * 0.6)) : '₦' . number_format((int) round($totalNgn * 0.6))),
     'reference'     => $reference,
 ]);
