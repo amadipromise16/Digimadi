@@ -1,10 +1,51 @@
-# DIGIMADI MEDIA — Apache Configuration
+# DIGIMADI MEDIA (digimadi.media) — Hardened Apache & Hostinger Cache Config
 Options -Indexes
+DirectoryIndex index.php index.html
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^storage/ - [F,L]
+
+    # Block internal storage, config, includes, data & hidden dotfiles
+    RewriteRule ^(storage|config|includes|data|\.git)/ - [F,L]
+    RewriteRule ^\. - [F,L]
+
+    # Clean URLs: /services -> page.php?slug=services, /portfolio -> page.php?slug=portfolio
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^([a-zA-Z0-9_-]+)/?$ page.php?slug=$1 [L,QSA]
+</IfModule>
+
+<FilesMatch "\.(json|sqlite|sqlite3|db|log|md|lock|env|bak|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    # Security Headers
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Prevent Hostinger CDN / Browser Stale Cache on Updated Builds
+    <FilesMatch "\.(php|html|htm)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# Hostinger LiteSpeed Cache Control
+<IfModule LiteSpeed>
+    CacheLookup on
+    CacheEngine off
 </IfModule>

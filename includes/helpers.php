@@ -1,6 +1,6 @@
 <?php
 /**
- * DIGIMADI MEDIA — Shared PHP Helpers, Security & Storage Layer
+ * DIGIMADI MEDIA — Shared PHP Helpers, Security, Rate Limiting & Storage Layer
  */
 
 declare(strict_types=1);
@@ -11,6 +11,19 @@ declare(strict_types=1);
 function e(?string $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/**
+ * Validate safe external HTTP/HTTPS URL before rendering into href.
+ */
+function safe_url(?string $url): string
+{
+    $url = trim((string) $url);
+    if ($url === '') {
+        return '';
+    }
+    $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+    return in_array($scheme, ['http', 'https'], true) ? $url : '';
 }
 
 /**
@@ -38,6 +51,34 @@ function verify_csrf(?string $token): bool
 }
 
 /**
+ * Simple file-backed per-IP & session sliding-window rate limiter to protect API routes.
+ */
+function check_rate_limit(string $bucket, int $maxRequests = 25, int $windowSeconds = 60): bool
+{
+    ensure_storage_ready();
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'cli');
+    $key = hash('sha256', $bucket . '|' . $ip);
+    $rateFile = STORAGE_PATH . DIRECTORY_SEPARATOR . 'ratelimit_' . substr($key, 0, 16) . '.json';
+
+    $now = time();
+    $hits = [];
+    if (file_exists($rateFile)) {
+        $raw = json_decode((string) @file_get_contents($rateFile), true);
+        if (is_array($raw)) {
+            $hits = array_values(array_filter($raw, static fn ($ts): bool => is_int($ts) && ($now - $ts) < $windowSeconds));
+        }
+    }
+
+    if (count($hits) >= $maxRequests) {
+        return false;
+    }
+
+    $hits[] = $now;
+    @file_put_contents($rateFile, json_encode($hits), LOCK_EX);
+    return true;
+}
+
+/**
  * Emit a JSON HTTP response and exit cleanly.
  */
 function json_response(array $payload, int $statusCode = 200): never
@@ -45,6 +86,7 @@ function json_response(array $payload, int $statusCode = 200): never
     http_response_code($statusCode);
     header('Content-Type: application/json; charset=utf-8');
     header('X-Content-Type-Options: nosniff');
+    header('Cache-Control: no-store');
     echo json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -60,7 +102,10 @@ function ensure_storage_ready(): string
 
     $htaccess = STORAGE_PATH . DIRECTORY_SEPARATOR . '.htaccess';
     if (!file_exists($htaccess)) {
-        file_put_contents($htaccess, "Order deny,allow\nDeny from all\n");
+        file_put_contents(
+            $htaccess,
+            "<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Order deny,allow\n    Deny from all\n</IfModule>\n"
+        );
     }
 
     return STORAGE_PATH;

@@ -1,6 +1,6 @@
 <?php
 /**
- * DIGIMADI MEDIA — Project Inquiry & Brief Submission Endpoint (PHP POST)
+ * DIGIMADI MEDIA — Hardened Project Inquiry & Brief Submission Endpoint (PHP POST)
  */
 
 declare(strict_types=1);
@@ -10,6 +10,10 @@ require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEP
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_response(['ok' => false, 'message' => 'Method not allowed.'], 405);
+}
+
+if (!check_rate_limit('contact', 10, 60)) {
+    json_response(['ok' => false, 'message' => 'Too many inquiry attempts. Please wait a minute before trying again.'], 429);
 }
 
 $raw = file_get_contents('php://input');
@@ -22,13 +26,18 @@ if (!verify_csrf($payload['csrf_token'] ?? null)) {
     json_response(['ok' => false, 'message' => 'Security session expired. Please refresh the page and try again.'], 403);
 }
 
-$fullName    = trim((string) ($payload['full_name'] ?? ''));
-$email       = trim((string) ($payload['email'] ?? ''));
-$phone       = trim((string) ($payload['phone'] ?? ''));
-$company     = trim((string) ($payload['company'] ?? ''));
-$serviceType = trim((string) ($payload['service_type'] ?? ''));
-$budgetTier  = trim((string) ($payload['budget_tier'] ?? ''));
-$message     = trim((string) ($payload['message'] ?? ''));
+// Hidden honeypot trap for automated spam bots
+if (!empty($payload['website_url'])) {
+    json_response(['ok' => false, 'message' => 'Invalid submission detected.'], 400);
+}
+
+$fullName    = mb_substr(trim((string) ($payload['full_name'] ?? '')), 0, 120);
+$email       = mb_substr(trim((string) ($payload['email'] ?? '')), 0, 160);
+$phone       = mb_substr(trim((string) ($payload['phone'] ?? '')), 0, 40);
+$company     = mb_substr(trim((string) ($payload['company'] ?? '')), 0, 140);
+$serviceType = mb_substr(trim((string) ($payload['service_type'] ?? '')), 0, 120);
+$budgetTier  = mb_substr(trim((string) ($payload['budget_tier'] ?? '')), 0, 140);
+$message     = mb_substr(trim((string) ($payload['message'] ?? '')), 0, 3000);
 
 $errors = [];
 if (mb_strlen($fullName) < 2) {

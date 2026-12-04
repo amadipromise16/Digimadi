@@ -6,17 +6,33 @@
 declare(strict_types=1);
 
 if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'secure'   => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
     session_start();
+}
+
+// Security response headers (PHP fallback alongside .htaccess)
+if (!headers_sent() && PHP_SAPI !== 'cli') {
+    header('X-Frame-Options: SAMEORIGIN');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
 }
 
 define('SITE_NAME', 'DIGIMADI');
 define('SITE_FULL_NAME', 'DIGIMADI MEDIA');
 define('SITE_TAGLINE', 'Transforming Ideas Into Powerful Digital Experiences');
 define('SITE_SLOGAN', 'Your Ideas. Our Technology. Endless Possibilities.');
-define('SITE_DOMAIN', 'digimadimedia.com');
-define('SITE_EMAIL', 'hello@digimadimedia.com');
+define('SITE_DOMAIN', 'digimadi.media');
+define('SITE_EMAIL', 'hello@digimadi.media');
 define('SITE_PHONE', '+234 800 000 0000');
-define('SITE_LOCATION', 'Digital Innovation & Creative Solutions');
+define('SITE_WHATSAPP', 'https://digimadi.media/#contact');
+define('SITE_LOCATION', 'Nigeria & Diaspora Digital Solutions');
 define('ROOT_PATH', dirname(__DIR__));
 define('STORAGE_PATH', ROOT_PATH . DIRECTORY_SEPARATOR . 'storage');
 
@@ -36,7 +52,7 @@ define('BRAND_COLORS', [
 ]);
 
 /**
- * Navigation Configuration
+ * Navigation Configuration (Shared Across Header Hover Menus & Mobile Drawer)
  */
 define('NAV_ITEMS', [
     ['label' => 'Home', 'href' => 'index.php#top', 'slug' => 'home'],
@@ -45,14 +61,42 @@ define('NAV_ITEMS', [
         'href'     => 'page.php?slug=services',
         'slug'     => 'services',
         'children' => [
-            ['label' => 'Website Design & Development', 'href' => 'page.php?slug=services#svc-web', 'desc' => 'Business, corporate, portfolio & custom web platforms'],
-            ['label' => 'Mobile App Development', 'href' => 'page.php?slug=services#svc-mobile', 'desc' => 'Android, iOS, booking & shopping mobile apps'],
-            ['label' => 'Custom Software & Automation', 'href' => 'page.php?slug=services#svc-software', 'desc' => 'Management systems, POS & workflow automation'],
-            ['label' => 'All 9 Digital Services', 'href' => 'page.php?slug=services', 'desc' => 'UI/UX, branding, e-commerce, marketing & support'],
+            ['label' => 'Website Design & Development', 'href' => 'page.php?slug=services#svc-web', 'desc' => 'Business, real estate, hospital, diaspora & corporate web platforms'],
+            ['label' => 'Mobile App Development', 'href' => 'page.php?slug=services#svc-mobile', 'desc' => 'Android, iOS, healthcare booking & shopping apps'],
+            ['label' => 'Custom Software & Dashboards', 'href' => 'page.php?slug=services#svc-software', 'desc' => 'School, hospital, inventory, POS & admin software'],
+            ['label' => 'UI/UX Design & Branding', 'href' => 'page.php?slug=services#svc-uiux', 'desc' => 'Interface systems, logos, brochures & brand identity'],
+            ['label' => 'Digital Marketing & Google Profile', 'href' => 'page.php?slug=services#svc-marketing', 'desc' => 'SEO, Google Business Profile & local search growth'],
+            ['label' => 'All 9 Digital Services', 'href' => 'page.php?slug=services', 'desc' => 'Complete overview, deliverables & why each matters'],
         ],
     ],
-    ['label' => 'Portfolio', 'href' => 'index.php#portfolio', 'slug' => 'portfolio'],
-    ['label' => 'Packages', 'href' => 'page.php?slug=packages', 'slug' => 'packages'],
-    ['label' => 'About', 'href' => 'page.php?slug=about', 'slug' => 'about'],
+    [
+        'label'    => 'Portfolio',
+        'href'     => 'page.php?slug=portfolio',
+        'slug'     => 'portfolio',
+        'children' => [
+            ['label' => 'Live Client Launches', 'href' => 'page.php?slug=portfolio#live-clients', 'desc' => 'mirabeautytouch.com, imolites.org & production web portals'],
+            ['label' => 'Industry Solutions Built', 'href' => 'page.php?slug=portfolio#industry-showcase', 'desc' => 'Real estate, hospital systems, hair brands, fintech & stores'],
+            ['label' => 'Featured Home Showcase', 'href' => 'index.php#portfolio', 'desc' => 'Interactive showcase & solution previews on homepage'],
+        ],
+    ],
+    [
+        'label'    => 'Packages',
+        'href'     => 'page.php?slug=packages',
+        'slug'     => 'packages',
+        'children' => [
+            ['label' => 'Website & App Packages', 'href' => 'page.php?slug=packages', 'desc' => 'Full pricing tables from ₦300,000 ($200 USD) & add-ons'],
+            ['label' => 'How Packages & Timing Work', 'href' => 'page.php?slug=packages#timelines', 'desc' => 'Fast-track, Standard 2–4 weeks & 1–3 month custom delivery'],
+            ['label' => 'Interactive Price Calculator', 'href' => 'index.php#estimator', 'desc' => 'Calculate exact NGN / USD total & 60% deposit instantly'],
+        ],
+    ],
+    [
+        'label'    => 'About',
+        'href'     => 'page.php?slug=about',
+        'slug'     => 'about',
+        'children' => [
+            ['label' => 'Our Story, Mission & Vision', 'href' => 'page.php?slug=about', 'desc' => 'Who DIGIMADI is, our 6 core values & why we build different'],
+            ['label' => 'Why Websites & Google Matter', 'href' => 'page.php?slug=about#growth-guides', 'desc' => 'Guides on Google Business Profile, security & ownership'],
+        ],
+    ],
     ['label' => 'Contact', 'href' => 'index.php#contact', 'slug' => 'contact'],
 ]);

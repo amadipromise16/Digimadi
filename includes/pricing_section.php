@@ -1,6 +1,6 @@
 <?php
 /**
- * DIGIMADI — Shared Pricing & Packages Block (Used by Home & Packages Page)
+ * DIGIMADI — Shared Pricing, Timelines & Packages Block (Home & Packages Page)
  * Expects: $packages (array from data/site_data.php)
  */
 
@@ -20,7 +20,7 @@ declare(strict_types=1);
 <!-- 5 Website Development Packages -->
 <div class="dm-pricing-grid-5">
     <?php foreach ($packages['tiers'] as $tier): ?>
-        <article class="dm-price-card <?= $tier['featured'] ? 'is-featured' : '' ?> dm-reveal-child">
+        <article class="dm-price-card <?= $tier['featured'] ? 'is-featured' : '' ?>">
             <div class="dm-price-head">
                 <div class="dm-price-top-row">
                     <span class="dm-price-num"><?= e($tier['num']) ?></span>
@@ -50,6 +50,29 @@ declare(strict_types=1);
         </article>
     <?php endforeach; ?>
 </div>
+
+<!-- Delivery Timelines & Package Scheduling -->
+<?php if (!empty($packages['timelines'])): ?>
+<div class="dm-timelines-block" id="timelines">
+    <div class="dm-timelines-head">
+        <span class="dm-eyebrow-dark">Delivery Speed &amp; Scheduling</span>
+        <h3>Flexible Timelines Tailored to Your Launch Schedule</h3>
+        <p><?= e($packages['flexible_copy'][1] ?? '') ?></p>
+    </div>
+    <div class="dm-timelines-grid">
+        <?php foreach ($packages['timelines'] as $tl): ?>
+            <article class="dm-timeline-card">
+                <div class="dm-timeline-top">
+                    <span class="dm-timeline-code"><?= e($tl['code']) ?></span>
+                    <strong><?= e($tl['window']) ?></strong>
+                </div>
+                <h4><?= e($tl['name']) ?></h4>
+                <p><?= e($tl['desc']) ?></p>
+            </article>
+        <?php endforeach; ?>
+    </div>
+</div>
+<?php endif; ?>
 
 <!-- Two Structured Add-On & Development Pricing Tables -->
 <div class="dm-tables-grid">

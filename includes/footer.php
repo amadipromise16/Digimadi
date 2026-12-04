@@ -13,12 +13,12 @@ declare(strict_types=1);
                     <img src="assets/images/digimadi-logo-dark.png" alt="DIGIMADI MEDIA" class="dm-footer-logo">
                 </a>
                 <p class="dm-footer-desc">
-                    <?= e(SITE_SLOGAN) ?> Digital technology and creative solutions built to help businesses grow, innovate, and stand out online.
+                    <?= e(SITE_SLOGAN) ?> Digital engineering, UI/UX design, mobile apps, and growth systems built by <?= e(SITE_DOMAIN) ?>.
                 </p>
                 <form class="dm-newsletter-form" id="dmNewsletterForm" novalidate>
                     <label for="dmNewsletterEmail" class="dm-sr-only">Email address for studio updates</label>
                     <div class="dm-newsletter-group">
-                        <input type="email" id="dmNewsletterEmail" name="email" placeholder="Get DIGIMADI updates & insights" required>
+                        <input type="email" id="dmNewsletterEmail" name="email" placeholder="Get DIGIMADI updates &amp; insights" required>
                         <button type="submit">Subscribe</button>
                     </div>
                     <p class="dm-form-note" id="dmNewsletterStatus" aria-live="polite"></p>
@@ -31,8 +31,9 @@ declare(strict_types=1);
                     <li><a href="index.php#top">Home</a></li>
                     <li><a href="page.php?slug=about">About DIGIMADI</a></li>
                     <li><a href="page.php?slug=services">Our Services</a></li>
+                    <li><a href="page.php?slug=portfolio">Client Portfolio</a></li>
                     <li><a href="page.php?slug=packages">Our Packages</a></li>
-                    <li><a href="index.php#portfolio">Solutions Showcase</a></li>
+                    <li><a href="index.php#estimator">Scope Estimator</a></li>
                     <li><a href="index.php#contact">Contact DIGIMADI</a></li>
                 </ul>
             </div>
@@ -45,6 +46,7 @@ declare(strict_types=1);
                     <li><a href="page.php?slug=services#svc-software">Custom Software</a></li>
                     <li><a href="page.php?slug=services#svc-ecommerce">E-Commerce Solutions</a></li>
                     <li><a href="page.php?slug=services#svc-uiux">UI/UX &amp; Branding</a></li>
+                    <li><a href="page.php?slug=services#svc-marketing">Google Profile &amp; SEO</a></li>
                     <li><a href="page.php?slug=services#svc-automation">Business Automation</a></li>
                 </ul>
             </div>
@@ -52,35 +54,37 @@ declare(strict_types=1);
             <div class="dm-footer-col">
                 <h4>Connect</h4>
                 <ul class="dm-footer-contact">
+                    <li><span>Website:</span> <a href="https://<?= e(SITE_DOMAIN) ?>" target="_blank" rel="noopener"><?= e(SITE_DOMAIN) ?></a></li>
                     <li><span>Email:</span> <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a></li>
-                    <li><span>Direct:</span> <a href="tel:<?= e(preg_replace('/[^+\d]/', '', SITE_PHONE)) ?>"><?= e(SITE_PHONE) ?></a></li>
-                    <li><span>Focus:</span> <?= e(SITE_LOCATION) ?></li>
+                    <li><span>Live Client:</span> <a href="https://mirabeautytouch.com" target="_blank" rel="noopener">mirabeautytouch.com</a></li>
+                    <li><span>Live Client:</span> <a href="https://imolites.org" target="_blank" rel="noopener">imolites.org</a></li>
                 </ul>
-                <div class="dm-social-row" aria-label="Social Channels">
-                    <a href="index.php#contact" class="dm-social-pill" aria-label="X / Twitter">X</a>
-                    <a href="index.php#contact" class="dm-social-pill" aria-label="Instagram">IG</a>
-                    <a href="index.php#contact" class="dm-social-pill" aria-label="LinkedIn">IN</a>
-                    <a href="index.php#contact" class="dm-social-pill" aria-label="YouTube">YT</a>
+                <div class="dm-social-row" aria-label="Quick Actions">
+                    <a href="index.php#contact" class="dm-social-pill" aria-label="Start a Project">DM</a>
+                    <a href="page.php?slug=portfolio" class="dm-social-pill" aria-label="Portfolio">UI</a>
+                    <a href="page.php?slug=services" class="dm-social-pill" aria-label="Services">DEV</a>
+                    <a href="index.php#estimator" class="dm-social-pill" aria-label="Estimator">EST</a>
                 </div>
             </div>
         </div>
 
         <div class="dm-footer-sectors">
-            <span class="dm-sector-label">Solutions For</span>
+            <span class="dm-sector-label">Industries Served</span>
             <div class="dm-sector-tags">
-                <span>Business &amp; Corporate</span>
-                <span>Education &amp; Schools</span>
+                <span>Real Estate &amp; Property</span>
                 <span>Hospitals &amp; Healthcare</span>
-                <span>E-Commerce &amp; Retail</span>
-                <span>Real Estate</span>
-                <span>Restaurants &amp; Hospitality</span>
-                <span>Startups &amp; Individuals</span>
+                <span>Beauty, Hair &amp; Salons</span>
+                <span>Boutique &amp; Fashion</span>
+                <span>Diaspora &amp; Nonprofits</span>
+                <span>Education &amp; Schools</span>
+                <span>Fintech &amp; Banking UI</span>
+                <span>Startups &amp; Enterprise</span>
             </div>
         </div>
 
         <div class="dm-footer-bottom">
-            <p>&copy; <?= date('Y') ?> <?= e(SITE_FULL_NAME) ?>. All rights reserved.</p>
-            <p class="dm-footer-mono">DIGIMADI &ndash; BUILDING TOMORROW'S DIGITAL POSSIBILITIES TODAY</p>
+            <p>&copy; <?= date('Y') ?> <?= e(SITE_FULL_NAME) ?> (<?= e(SITE_DOMAIN) ?>). All rights reserved.</p>
+            <p class="dm-footer-mono">DIGIMADI &ndash; YOUR IDEAS. OUR TECHNOLOGY. ENDLESS POSSIBILITIES.</p>
         </div>
     </div>
 </footer>
@@ -108,6 +112,7 @@ declare(strict_types=1);
             </div>
             <div class="dm-case-stack" id="dmCaseStack"></div>
             <div class="dm-case-actions">
+                <a href="#" id="dmCaseLiveBtn" class="dm-btn dm-btn-primary" target="_blank" rel="noopener" hidden>Visit Live Website &rarr;</a>
                 <a href="index.php#contact" class="dm-btn dm-btn-primary" data-modal-close>Request Similar Build</a>
                 <button type="button" class="dm-btn dm-btn-outline-dark" data-modal-close>Close Preview</button>
             </div>
@@ -124,11 +129,11 @@ declare(strict_types=1);
         </button>
         <div class="dm-reel-stage">
             <div class="dm-reel-viewport">
-                <img id="dmReelImage" src="assets/images/hero-laptop-scene.jpg" alt="DIGIMADI Studio Showreel">
+                <img id="dmReelImage" src="assets/images/showcase-uiux.jpg" alt="DIGIMADI Studio Showreel">
                 <div class="dm-reel-hud">
-                    <span class="dm-reel-code" id="dmReelCode">SCENE 01 / 03</span>
-                    <h3 id="dmReelTitle">Professional Websites &amp; Custom Software</h3>
-                    <p id="dmReelCaption">Modern responsive platforms, dashboards, and business systems built around your goals.</p>
+                    <span class="dm-reel-code" id="dmReelCode">SCENE 01 / 06</span>
+                    <h3 id="dmReelTitle">Interface &amp; Product Design Architecture</h3>
+                    <p id="dmReelCaption">Multi-screen SaaS dashboards, mobile flows, and conversion-focused component systems engineered for clarity.</p>
                 </div>
             </div>
             <div class="dm-reel-controls">
@@ -145,6 +150,6 @@ declare(strict_types=1);
     </div>
 </div>
 
-<script src="assets/js/main.js?v=1.2.0"></script>
+<script src="assets/js/main.js?v=2.0.0"></script>
 </body>
 </html>

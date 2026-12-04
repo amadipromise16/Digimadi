@@ -1,6 +1,6 @@
 <?php
 /**
- * DIGIMADI MEDIA — Studio Brief / Newsletter Signup Endpoint
+ * DIGIMADI MEDIA — Hardened Studio Brief / Newsletter Signup Endpoint
  */
 
 declare(strict_types=1);
@@ -10,6 +10,10 @@ require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEP
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_response(['ok' => false, 'message' => 'Method not allowed.'], 405);
+}
+
+if (!check_rate_limit('newsletter', 15, 60)) {
+    json_response(['ok' => false, 'message' => 'Too many requests. Please wait a minute before trying again.'], 429);
 }
 
 $raw = file_get_contents('php://input');
@@ -22,7 +26,7 @@ if (!verify_csrf($payload['csrf_token'] ?? null)) {
     json_response(['ok' => false, 'message' => 'Security session expired. Refresh and retry.'], 403);
 }
 
-$email = trim((string) ($payload['email'] ?? ''));
+$email = mb_substr(trim((string) ($payload['email'] ?? '')), 0, 160);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     json_response(['ok' => false, 'message' => 'Please enter a valid email address.'], 422);
 }
