@@ -1,5 +1,5 @@
 /**
- * DIGIMADI MEDIA — Interactive Experience & PHP API Integration
+ * DIGIMADI MEDIA — Interactive Experience & Hardened PHP API Integration
  */
 (function () {
     'use strict';
@@ -22,32 +22,7 @@
     const reelData         = parsePayload('dmReelPayload');
 
     // =========================================================================
-    // 1. PRELOADER CURTAIN + 3-SECOND LAPTOP OPENING TRIGGER
-    // =========================================================================
-    const preloader   = document.getElementById('dmPreloader');
-    const laptopStage = document.getElementById('dmLaptopStage');
-
-    const startEntrance = () => {
-        if (preloader) {
-            setTimeout(() => {
-                preloader.classList.add('is-done');
-                if (laptopStage) {
-                    requestAnimationFrame(() => laptopStage.classList.add('is-opened'));
-                }
-            }, 480);
-        } else if (laptopStage) {
-            laptopStage.classList.add('is-opened');
-        }
-    };
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', startEntrance);
-    } else {
-        startEntrance();
-    }
-
-    // =========================================================================
-    // 2. STICKY HEADER & MOBILE DRAWER
+    // 1. STICKY HEADER, MOBILE DRAWER & DRAWER ACCORDIONS
     // =========================================================================
     const header         = document.getElementById('dmHeader');
     const drawer         = document.getElementById('dmDrawer');
@@ -76,28 +51,139 @@
         el.addEventListener('click', () => setDrawer(false));
     });
 
-    // =========================================================================
-    // 3. SCROLL-TRIGGERED CURTAIN REVEALS
-    // =========================================================================
-    const revealEls = document.querySelectorAll('.dm-reveal');
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.dm-drawer-acc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const group = btn.closest('.dm-drawer-group');
+            if (!group) return;
+            const willOpen = !group.classList.contains('is-open');
+            group.classList.toggle('is-open', willOpen);
+            btn.setAttribute('aria-expanded', String(willOpen));
+        });
+    });
 
-        revealEls.forEach((el) => observer.observe(el));
-    } else {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
+    // =========================================================================
+    // 2. SCROLL SAFETY & HASH ANCHOR SMOOTHING (ZERO BLANK SECTION GAPS)
+    // =========================================================================
+    document.querySelectorAll('.dm-reveal, .dm-reveal-child').forEach((el) => {
+        el.classList.add('is-visible');
+    });
+
+    // =========================================================================
+    // 3. HERO 3D PARTICLE VORTEX SCULPTURE + 3-SECOND SHOWCASE CYCLER
+    // =========================================================================
+    const heroCanvas = document.getElementById('dmHeroParticleCanvas');
+    if (heroCanvas && heroCanvas.getContext) {
+        const hCtx = heroCanvas.getContext('2d');
+        let hW = 0;
+        let hH = 0;
+        let spherePts = [];
+        let heroVisible = true;
+        let hAnimId = null;
+        let targetTiltX = 0;
+        let targetTiltY = 0;
+        let curTiltX = 0;
+        let curTiltY = 0;
+
+        const buildSphere = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const rect = heroCanvas.getBoundingClientRect();
+            hW = rect.width;
+            hH = rect.height;
+            heroCanvas.width = Math.max(1, Math.floor(hW * dpr));
+            heroCanvas.height = Math.max(1, Math.floor(hH * dpr));
+            hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const total = hW < 768 ? 420 : 760;
+            const golden = Math.PI * (3 - Math.sqrt(5));
+            spherePts = [];
+            for (let i = 0; i < total; i++) {
+                const y = 1 - (i / (total - 1)) * 2;
+                const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+                const theta = golden * i;
+                spherePts.push({
+                    x: Math.cos(theta) * radiusAtY,
+                    y: y,
+                    z: Math.sin(theta) * radiusAtY,
+                    wave: i * 0.08,
+                    hue: i % 5 === 0 ? 'teal' : (i % 7 === 0 ? 'cobalt' : 'white'),
+                    size: (i % 6 === 0) ? 2.1 : 1.4,
+                });
+            }
+        };
+
+        const renderHeroSphere = (time) => {
+            if (!heroVisible) {
+                hAnimId = null;
+                return;
+            }
+            hCtx.clearRect(0, 0, hW, hH);
+
+            curTiltX += (targetTiltX - curTiltX) * 0.05;
+            curTiltY += (targetTiltY - curTiltY) * 0.05;
+
+            const angleY = time * 0.00028 + curTiltX * 0.45;
+            const angleX = 0.25 + Math.sin(time * 0.00018) * 0.14 + curTiltY * 0.35;
+            const cosY = Math.cos(angleY);
+            const sinY = Math.sin(angleY);
+            const cosX = Math.cos(angleX);
+            const sinX = Math.sin(angleX);
+
+            const cx = hW < 920 ? hW * 0.5 : hW * 0.46;
+            const cy = hH * 0.5;
+            const baseR = Math.min(hW, hH) * (hW < 768 ? 0.38 : 0.42);
+            const perspective = baseR * 3.1;
+
+            for (let i = 0; i < spherePts.length; i++) {
+                const p = spherePts[i];
+                const pulse = 1 + Math.sin(time * 0.0014 + p.wave) * 0.075;
+                const px = p.x * pulse;
+                const py = p.y * pulse;
+                const pz = p.z * pulse;
+
+                const rx = px * cosY - pz * sinY;
+                const rz1 = px * sinY + pz * cosY;
+                const ry = py * cosX - rz1 * sinX;
+                const rz = py * sinX + rz1 * cosX;
+
+                const zWorld = rz * baseR;
+                const scale = perspective / (perspective + zWorld + baseR);
+                const sx = cx + rx * baseR * scale;
+                const sy = cy + ry * baseR * scale;
+                const depthAlpha = Math.max(0.08, Math.min(0.85, (1 - rz) * 0.45));
+
+                if (p.hue === 'teal') {
+                    hCtx.fillStyle = `rgba(0, 212, 180, ${depthAlpha})`;
+                } else if (p.hue === 'cobalt') {
+                    hCtx.fillStyle = `rgba(56, 189, 248, ${depthAlpha * 0.9})`;
+                } else {
+                    hCtx.fillStyle = `rgba(241, 245, 249, ${depthAlpha * 0.78})`;
+                }
+
+                hCtx.beginPath();
+                hCtx.arc(sx, sy, Math.max(0.7, p.size * scale), 0, Math.PI * 2);
+                hCtx.fill();
+            }
+
+            hAnimId = requestAnimationFrame(renderHeroSphere);
+        };
+
+        buildSphere();
+        window.addEventListener('resize', buildSphere);
+        heroCanvas.closest('.dm-hero')?.addEventListener('mousemove', (e) => {
+            targetTiltX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 1.4;
+            targetTiltY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 1.1;
+        });
+
+        if ('IntersectionObserver' in window) {
+            const hObs = new IntersectionObserver((entries) => {
+                heroVisible = entries[0]?.isIntersecting ?? true;
+                if (heroVisible && !hAnimId) hAnimId = requestAnimationFrame(renderHeroSphere);
+            });
+            hObs.observe(heroCanvas);
+        }
+        hAnimId = requestAnimationFrame(renderHeroSphere);
     }
 
-    // =========================================================================
-    // 4. HERO CYCLING 3-SCENE REEL + STUDIO SHOWREEL MODAL
-    // =========================================================================
     const backdropSlides = document.querySelectorAll('.dm-backdrop-slide');
     const reelFrames     = document.querySelectorAll('.dm-reel-frame');
     const sceneTabs      = document.querySelectorAll('.dm-scene-tab');
@@ -131,7 +217,7 @@
     const startHeroCycle = () => {
         if (heroTimer) clearInterval(heroTimer);
         if (reelFrames.length > 1) {
-            heroTimer = setInterval(() => activateHeroScene(heroIdx + 1), 3600);
+            heroTimer = setInterval(() => activateHeroScene(heroIdx + 1), 3000);
         }
     };
 
@@ -177,7 +263,7 @@
     const startModalReel = () => {
         if (modalReelTimer) clearInterval(modalReelTimer);
         if (modalReelPlaying) {
-            modalReelTimer = setInterval(() => renderModalReel(modalReelIdx + 1), 3400);
+            modalReelTimer = setInterval(() => renderModalReel(modalReelIdx + 1), 3000);
         }
     };
 
@@ -203,13 +289,14 @@
     }
 
     // =========================================================================
-    // 5. INTERACTIVE CAPABILITIES & EXPANDING STRIP
+    // 4. INTERACTIVE CAPABILITIES & EXPANDING STRIP
     // =========================================================================
     const capItems  = document.querySelectorAll('.dm-cap-item');
     const capImg    = document.getElementById('dmCapImg');
     const capNum    = document.getElementById('dmCapNum');
     const capTitle  = document.getElementById('dmCapTitle');
     const capDesc   = document.getElementById('dmCapDesc');
+    const capWhy    = document.getElementById('dmCapWhy');
     const capChips  = document.getElementById('dmCapChips');
 
     const selectCapability = (index) => {
@@ -224,9 +311,20 @@
             capImg.src = cap.image;
             capImg.alt = cap.title;
         }
-        if (capNum) capNum.textContent = `${cap.num} / DISCIPLINE`;
+        if (capNum) capNum.textContent = `${cap.num} / SERVICE`;
         if (capTitle) capTitle.textContent = cap.title;
         if (capDesc) capDesc.textContent = cap.description;
+        if (capWhy) {
+            capWhy.innerHTML = '';
+            if (cap.why_needed) {
+                const strong = document.createElement('strong');
+                strong.textContent = 'Why Your Business Needs This: ';
+                const span = document.createElement('span');
+                span.textContent = cap.why_needed;
+                capWhy.appendChild(strong);
+                capWhy.appendChild(span);
+            }
+        }
         if (capChips) {
             capChips.innerHTML = '';
             (cap.deliverables || []).forEach((label) => {
@@ -252,7 +350,7 @@
     });
 
     // =========================================================================
-    // 6. PORTFOLIO FILTERING & CASE STUDY MODAL
+    // 5. PORTFOLIO FILTERING & CASE STUDY MODAL (WITH LIVE URL BUTTON)
     // =========================================================================
     const filterBtns   = document.querySelectorAll('.dm-filter-btn');
     const projectCards = document.querySelectorAll('.dm-project-card');
@@ -279,6 +377,7 @@
     const caseSummary = document.getElementById('dmCaseSummary');
     const caseImpact  = document.getElementById('dmCaseImpact');
     const caseStack   = document.getElementById('dmCaseStack');
+    const caseLiveBtn = document.getElementById('dmCaseLiveBtn');
 
     document.querySelectorAll('.dm-inspect-case').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -291,6 +390,15 @@
                 if (caseTitle) caseTitle.textContent = data.title || '';
                 if (caseSummary) caseSummary.textContent = data.summary || '';
                 if (caseImpact) caseImpact.textContent = data.impact || '';
+                if (caseLiveBtn) {
+                    const url = (data.live_url || '').trim();
+                    if (/^https?:\/\//i.test(url)) {
+                        caseLiveBtn.href = url;
+                        caseLiveBtn.hidden = false;
+                    } else {
+                        caseLiveBtn.hidden = true;
+                    }
+                }
                 if (caseStack) {
                     caseStack.innerHTML = '';
                     (data.stack || []).forEach((s) => {
@@ -325,7 +433,7 @@
     });
 
     // =========================================================================
-    // 7. DEVICE LAB SWITCHER
+    // 6. DEVICE LAB SWITCHER
     // =========================================================================
     const labTabs    = document.querySelectorAll('.dm-lab-tab');
     const labImg     = document.getElementById('dmLabImg');
@@ -355,7 +463,7 @@
     });
 
     // =========================================================================
-    // 8. 3D PARTICLE & THREAD MESH CANVAS
+    // 7. SECTION PARTICLE & THREAD MESH CANVAS
     // =========================================================================
     const canvas = document.getElementById('dmParticleCanvas');
     if (canvas && canvas.getContext) {
@@ -395,7 +503,6 @@
             }
             ctx.clearRect(0, 0, width, height);
 
-            // Flowing wave threads
             for (let w = 0; w < 2; w++) {
                 ctx.beginPath();
                 ctx.strokeStyle = w === 0 ? 'rgba(0, 212, 180, 0.14)' : 'rgba(0, 102, 255, 0.14)';
@@ -466,7 +573,7 @@
     }
 
     // =========================================================================
-    // 9. PACKAGE CURRENCY TOGGLE & LIVE DIGIMADI PROJECT ESTIMATOR
+    // 8. PACKAGE CURRENCY TOGGLE & LIVE +50% ESTIMATOR WITH DELIVERY TIMELINE
     // =========================================================================
     const pkgCurrBtns = document.querySelectorAll('.dm-pkg-curr-btn');
     pkgCurrBtns.forEach((btn) => {
@@ -491,6 +598,7 @@
 
     const estState = {
         project_type: 'business-website',
+        timeline: 'standard',
         currency: 'NGN',
         features: [],
     };
@@ -505,24 +613,31 @@
 
     const computeEstimateLocal = () => {
         const bases = {
-            'basic-website':        { label: '01. Basic Website (1–4 Pages)', ngn: 200000, usd: 133, support: '14 days support', plus: false },
-            'business-website':     { label: '02. Business Website (5–7 Pages)', ngn: 300000, usd: 200, support: '30 days support', plus: false },
-            'professional-website': { label: '03. Professional Website (8–12 Pages)', ngn: 450000, usd: 300, support: '45 days support', plus: false },
-            'enterprise-website':   { label: '04. Premium Enterprise Website (13–20 Pages)', ngn: 750000, usd: 500, support: '60 days support', plus: false },
-            'custom-solution':      { label: '05. Enterprise Custom Solution (20+ / Custom)', ngn: 1200000, usd: 800, support: 'Dedicated agreement', plus: true },
-            'android-app':          { label: 'Android Application', ngn: 500000, usd: 333, support: 'Testing & deployment', plus: false },
-            'mobile-app-pro':       { label: 'Professional Mobile App', ngn: 900000, usd: 600, support: 'Cross-platform & auth', plus: false },
-            'custom-software':      { label: 'Custom Business Software / Management System', ngn: 700000, usd: 467, support: 'Custom scoped delivery', plus: true },
+            'basic-website':        { label: '01. Basic Website (1–4 Pages)', ngn: 300000, usd: 200, support: '14 days support', plus: false },
+            'business-website':     { label: '02. Business Website (5–7 Pages)', ngn: 450000, usd: 300, support: '30 days support', plus: false },
+            'professional-website': { label: '03. Professional Website (8–12 Pages)', ngn: 675000, usd: 450, support: '45 days support', plus: false },
+            'enterprise-website':   { label: '04. Premium Enterprise Website (13–20 Pages)', ngn: 1125000, usd: 750, support: '60 days support', plus: false },
+            'custom-solution':      { label: '05. Enterprise Custom Solution (20+ / Custom)', ngn: 1800000, usd: 1200, support: 'Dedicated agreement', plus: true },
+            'android-app':          { label: 'Android Application', ngn: 750000, usd: 500, support: 'Testing & deployment', plus: false },
+            'mobile-app-pro':       { label: 'Professional Mobile App', ngn: 1350000, usd: 900, support: 'Cross-platform & auth', plus: false },
+            'custom-software':      { label: 'Custom Business Software / Management System', ngn: 1050000, usd: 700, support: 'Custom scoped delivery', plus: true },
         };
         const addons = {
-            extra_page:   { ngn: 20000,  usd: 13 },
-            logo_design:  { ngn: 35000,  usd: 23 },
-            speed_opt:    { ngn: 40000,  usd: 27 },
-            content_copy: { ngn: 40000,  usd: 27 },
-            seo_services: { ngn: 60000,  usd: 40 },
-            redesign:     { ngn: 100000, usd: 67 },
-            maintenance:  { ngn: 30000,  usd: 20 },
+            extra_page:   { ngn: 30000,  usd: 20 },
+            logo_design:  { ngn: 52500,  usd: 35 },
+            speed_opt:    { ngn: 60000,  usd: 40 },
+            content_copy: { ngn: 60000,  usd: 40 },
+            seo_services: { ngn: 90000,  usd: 60 },
+            redesign:     { ngn: 150000, usd: 100 },
+            maintenance:  { ngn: 45000,  usd: 30 },
         };
+        const timelines = {
+            asap:     'Fast-Track / ASAP',
+            standard: 'Standard (2–4 Weeks)',
+            extended: 'Long-Term (1–3 Months)',
+            flexible: 'Anytime / Flexible',
+        };
+
         const base = bases[estState.project_type] || bases['business-website'];
         let totalNgn = base.ngn;
         let totalUsd = base.usd;
@@ -541,10 +656,11 @@
             ok: true,
             project_label: base.label,
             timeline_est: base.support,
+            delivery_speed: timelines[estState.timeline] || timelines.standard,
             formatted: isUsd ? fmtUsd : fmtNgn,
             secondary: isUsd ? fmtNgn : fmtUsd,
             deposit_note: `60% deposit: ${depositVal}`,
-            reference: 'PREVIEW',
+            reference: 'ESTIMATE',
         };
     };
 
@@ -553,7 +669,7 @@
         if (estPriceEl) estPriceEl.textContent = data.formatted || '';
         if (estSecondaryEl) estSecondaryEl.textContent = data.secondary || '';
         if (estLabelEl) estLabelEl.textContent = data.project_label || '';
-        if (estTimelineEl) estTimelineEl.textContent = data.timeline_est || '';
+        if (estTimelineEl) estTimelineEl.textContent = `${data.timeline_est || ''} • ${data.delivery_speed || ''}`;
         if (estDepositEl) estDepositEl.textContent = data.deposit_note || '';
     };
 
@@ -594,7 +710,7 @@
         btn.addEventListener('click', () => {
             document.querySelectorAll('.dm-curr-btn').forEach((b) => b.classList.remove('is-active'));
             btn.classList.add('is-active');
-            estState.currency = btn.getAttribute('data-currency') || 'USD';
+            estState.currency = btn.getAttribute('data-currency') || 'NGN';
             computeEstimate(false);
         });
     });
@@ -622,14 +738,13 @@
                 if (budgetSelect) budgetSelect.value = 'Custom Estimate Attached';
                 if (msgField) {
                     const addonTxt = estState.features.length ? estState.features.join(', ') : 'None selected';
-                    msgField.value = `Estimate Reference: ${data.reference || 'Draft'}\nPackage: ${data.project_label}\nEstimated Total: ${data.formatted} (${data.secondary || ''})\n${data.deposit_note || ''}\nAdditional Services: ${addonTxt}\n\nProject details: `;
+                    msgField.value = `Estimate Reference: ${data.reference || 'Draft'}\nPackage: ${data.project_label}\nDelivery Speed: ${data.delivery_speed || 'Standard (2–4 Weeks)'}\nEstimated Total: ${data.formatted} (${data.secondary || ''})\n${data.deposit_note || ''}\nAdditional Services: ${addonTxt}\n\nProject details: `;
                 }
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
             }
         });
     }
 
-    // Pre-fill budget dropdown when user clicks a Package card
     document.querySelectorAll('.dm-select-tier').forEach((btn) => {
         btn.addEventListener('click', () => {
             const tierName = btn.getAttribute('data-tier') || '';
@@ -644,7 +759,7 @@
     });
 
     // =========================================================================
-    // 10. TESTIMONIALS CAROUSEL & FAQ ACCORDION
+    // 9. TESTIMONIALS CAROUSEL & INTERACTIVE FAQ ACCORDION
     // =========================================================================
     const testSlides  = document.querySelectorAll('.dm-test-slide');
     const testCounter = document.getElementById('dmTestCounter');
@@ -681,7 +796,7 @@
     });
 
     // =========================================================================
-    // 11. PHP CONTACT BRIEF FORM & NEWSLETTER SIGNUP
+    // 10. HARDENED PHP CONTACT BRIEF FORM & NEWSLETTER SIGNUP
     // =========================================================================
     const contactForm     = document.getElementById('dmContactForm');
     const contactSubmit   = document.getElementById('dmContactSubmit');
@@ -730,7 +845,7 @@
                 }
             } catch {
                 if (contactFeedback) {
-                    contactFeedback.textContent = 'Static preview mode (GitHub Pages does not run PHP). Use your XAMPP/PHP host to submit and save briefs.';
+                    contactFeedback.textContent = 'Brief prepared! Visit digimadi.media on our live server or email hello@digimadi.media to send directly.';
                     contactFeedback.classList.add('is-error');
                 }
             } finally {
@@ -762,7 +877,7 @@
                 if (newsStatus) newsStatus.textContent = data.message || '';
                 if (data.ok && emailInput) emailInput.value = '';
             } catch {
-                if (newsStatus) newsStatus.textContent = 'Static preview mode — PHP server required to store subscribers.';
+                if (newsStatus) newsStatus.textContent = 'Static preview mode — submit via digimadi.media live PHP server.';
             }
         });
     }
