@@ -25,7 +25,7 @@ $csrf       = csrf_token();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=2.0.0">
+    <link rel="stylesheet" href="assets/css/main.css?v=2.1.0">
 </head>
 <body class="dm-body" data-csrf="<?= e($csrf) ?>">
 
@@ -138,9 +138,10 @@ $csrf       = csrf_token();
     </div>
 
     <div class="dm-drawer-foot">
+        <a href="<?= e(SITE_WHATSAPP) ?>" target="_blank" rel="noopener" class="dm-btn dm-btn-whatsapp dm-w-full" data-drawer-close>WhatsApp <?= e(SITE_PHONE_RAW) ?></a>
         <a href="index.php#estimator" class="dm-btn dm-btn-outline dm-w-full" data-drawer-close>Build Scope Estimate</a>
         <a href="index.php#contact" class="dm-btn dm-btn-primary dm-w-full" data-drawer-close>Start Your Project</a>
-        <p class="dm-drawer-meta"><?= e(SITE_EMAIL) ?> &bull; <?= e(SITE_DOMAIN) ?></p>
+        <p class="dm-drawer-meta"><?= e(SITE_EMAIL) ?> &bull; <?= e(SITE_PHONE) ?></p>
     </div>
 </aside>
 <div class="dm-drawer-backdrop" id="dmDrawerBackdrop"></div>

@@ -56,8 +56,9 @@ declare(strict_types=1);
                 <ul class="dm-footer-contact">
                     <li><span>Website:</span> <a href="https://<?= e(SITE_DOMAIN) ?>" target="_blank" rel="noopener"><?= e(SITE_DOMAIN) ?></a></li>
                     <li><span>Email:</span> <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a></li>
-                    <li><span>Live Client:</span> <a href="https://mirabeautytouch.com" target="_blank" rel="noopener">mirabeautytouch.com</a></li>
-                    <li><span>Live Client:</span> <a href="https://imolites.org" target="_blank" rel="noopener">imolites.org</a></li>
+                    <li><span>WhatsApp:</span> <a href="<?= e(SITE_WHATSAPP) ?>" target="_blank" rel="noopener"><?= e(SITE_PHONE) ?> (<?= e(SITE_PHONE_RAW) ?>)</a></li>
+                    <li><span>Live Clients:</span> <a href="https://mirabeautytouch.com" target="_blank" rel="noopener">mirabeautytouch.com</a> &bull; <a href="https://imolites.org" target="_blank" rel="noopener">imolites.org</a></li>
+                    <li><span>More Builds:</span> <a href="https://zubbyteck.com" target="_blank" rel="noopener">zubbyteck.com</a> &bull; <a href="https://skygadgetshub.com" target="_blank" rel="noopener">skygadgetshub.com</a></li>
                 </ul>
                 <div class="dm-social-row" aria-label="Quick Actions">
                     <a href="index.php#contact" class="dm-social-pill" aria-label="Start a Project">DM</a>
@@ -150,6 +151,25 @@ declare(strict_types=1);
     </div>
 </div>
 
-<script src="assets/js/main.js?v=2.0.0"></script>
+<!-- Persistent Floating WhatsApp Chat Button (Follows Everywhere on Desktop & Mobile) -->
+<a href="<?= e(SITE_WHATSAPP) ?>"
+   class="dm-wa-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat with DIGIMADI on WhatsApp (<?= e(SITE_PHONE_RAW) ?>)"
+   title="Chat on WhatsApp: <?= e(SITE_PHONE_RAW) ?>">
+    <span class="dm-wa-pulse" aria-hidden="true"></span>
+    <span class="dm-wa-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="currentColor">
+            <path d="M16.01 3.2C8.94 3.2 3.2 8.94 3.2 16.01c0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.65-1.74a12.76 12.76 0 0 0 6.26 1.63h.01c7.07 0 12.81-5.74 12.81-12.8S23.08 3.2 16.01 3.2Zm7.46 18.2c-.31.88-1.82 1.68-2.51 1.78-.65.1-1.48.14-2.39-.15-.55-.17-1.26-.41-2.16-.8-3.8-1.64-6.28-5.48-6.47-5.74-.19-.25-1.55-2.06-1.55-3.93s.98-2.79 1.33-3.17c.35-.38.76-.48 1.01-.48.25 0 .51 0 .73.01.24.01.56-.09.87.66.31.76 1.07 2.61 1.16 2.8.1.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.39-.17.77.22.38.99 1.63 2.12 2.64 1.46 1.3 2.69 1.7 3.07 1.89.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.32.85-.19.35.13 2.22 1.05 2.6 1.24.38.19.63.29.73.45.09.16.09.92-.22 1.8Z"/>
+        </svg>
+    </span>
+    <span class="dm-wa-label">
+        <strong>WhatsApp</strong>
+        <small><?= e(SITE_PHONE_RAW) ?></small>
+    </span>
+</a>
+
+<script src="assets/js/main.js?v=2.1.0"></script>
 </body>
 </html>

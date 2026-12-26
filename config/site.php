@@ -30,8 +30,9 @@ define('SITE_TAGLINE', 'Transforming Ideas Into Powerful Digital Experiences');
 define('SITE_SLOGAN', 'Your Ideas. Our Technology. Endless Possibilities.');
 define('SITE_DOMAIN', 'digimadi.media');
 define('SITE_EMAIL', 'hello@digimadi.media');
-define('SITE_PHONE', '+234 800 000 0000');
-define('SITE_WHATSAPP', 'https://digimadi.media/#contact');
+define('SITE_PHONE', '+234 902 209 0681');
+define('SITE_PHONE_RAW', '09022090681');
+define('SITE_WHATSAPP', 'https://wa.me/2349022090681?text=Hello%20DIGIMADI%2C%20I%20would%20like%20to%20discuss%20a%20digital%20project.');
 define('SITE_LOCATION', 'Nigeria & Diaspora Digital Solutions');
 define('ROOT_PATH', dirname(__DIR__));
 define('STORAGE_PATH', ROOT_PATH . DIRECTORY_SEPARATOR . 'storage');
@@ -74,7 +75,7 @@ define('NAV_ITEMS', [
         'href'     => 'page.php?slug=portfolio',
         'slug'     => 'portfolio',
         'children' => [
-            ['label' => 'Live Client Launches', 'href' => 'page.php?slug=portfolio#live-clients', 'desc' => 'mirabeautytouch.com, imolites.org & production web portals'],
+            ['label' => 'Live Client Launches', 'href' => 'page.php?slug=portfolio#live-clients', 'desc' => 'zubbyteck.com, skygadgetshub.com, mirabeautytouch.com & imolites.org'],
             ['label' => 'Industry Solutions Built', 'href' => 'page.php?slug=portfolio#industry-showcase', 'desc' => 'Real estate, hospital systems, hair brands, fintech & stores'],
             ['label' => 'Featured Home Showcase', 'href' => 'index.php#portfolio', 'desc' => 'Interactive showcase & solution previews on homepage'],
         ],

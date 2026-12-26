@@ -670,6 +670,13 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
                             </div>
                         </div>
                     </div>
+
+                    <div class="dm-contact-whatsapp-box">
+                        <a href="<?= e(SITE_WHATSAPP) ?>" target="_blank" rel="noopener" class="dm-btn dm-btn-whatsapp dm-btn-lg">
+                            <span>Chat on WhatsApp &bull; <?= e(SITE_PHONE_RAW) ?></span>
+                        </a>
+                        <small>Instant direct response on WhatsApp (<?= e(SITE_PHONE) ?>) or submit your brief on the right.</small>
+                    </div>
                 </div>
 
                 <form class="dm-contact-form" id="dmContactForm" novalidate>

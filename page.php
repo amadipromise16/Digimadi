@@ -233,8 +233,10 @@ require __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'head
             <h1 class="dm-hero-title">Live Websites, UI/UX Systems &amp; Industry Platforms.</h1>
             <p class="dm-hero-subtitle">Explore verified production websites launched by DIGIMADI alongside full architectural showcases across real estate, healthcare, beauty, e-commerce, banking dashboards, and community portals.</p>
             <div class="dm-hero-cta-row">
-                <a href="https://mirabeautytouch.com" target="_blank" rel="noopener" class="dm-btn dm-btn-primary dm-btn-lg">Visit mirabeautytouch.com &rarr;</a>
-                <a href="https://imolites.org" target="_blank" rel="noopener" class="dm-btn dm-btn-glass dm-btn-lg">Visit imolites.org &rarr;</a>
+                <a href="https://zubbyteck.com" target="_blank" rel="noopener" class="dm-btn dm-btn-primary dm-btn-lg">Visit zubbyteck.com &rarr;</a>
+                <a href="https://skygadgetshub.com" target="_blank" rel="noopener" class="dm-btn dm-btn-primary dm-btn-lg">Visit skygadgetshub.com &rarr;</a>
+                <a href="https://mirabeautytouch.com" target="_blank" rel="noopener" class="dm-btn dm-btn-glass dm-btn-lg">mirabeautytouch.com &rarr;</a>
+                <a href="https://imolites.org" target="_blank" rel="noopener" class="dm-btn dm-btn-glass dm-btn-lg">imolites.org &rarr;</a>
                 <a href="index.php#contact" class="dm-btn dm-btn-ghost dm-btn-lg">Request Your Build</a>
             </div>
         </div>
